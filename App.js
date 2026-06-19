@@ -1134,15 +1134,6 @@ export default function App() {
         {/* --- LEFT SIDEBAR (Siempre visible) --- */}
         <View style={[styles.sidebar, { backgroundColor: theme.sidebar, borderColor: theme.border, shadowOpacity: isDarkMode ? 0.2 : 0.05 }]}>
 
-          {/* BRAND LOGO */}
-          <View style={[styles.logoContainer, { borderColor: theme.border }]}>
-            <Image
-              source={require('./assets/logo.png')}
-              style={styles.logoImage}
-              resizeMode="contain"
-            />
-          </View>
-
           {/* SEARCH BAR WIDGET & CREATE BUTTON */}
           <View style={[styles.searchHeader, { backgroundColor: theme.sidebar, borderColor: theme.border }]}>
             <View style={[styles.searchBox, { backgroundColor: theme.inputBg, borderColor: theme.inputBorder }]}>
