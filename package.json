@@ -1,0 +1,58 @@
+{
+  "name": "coachmgr",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web",
+    "lint": "expo lint",
+    "build:web": "npx expo export --platform web && node fix-paths.js",
+    "electron:dev": "electron main-electron.js",
+    "electron:build": "npm run build:web && electron-builder build --win"
+  },
+  "dependencies": {
+    "@expo/metro-runtime": "~6.1.2",
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "expo": "~54.0.0",
+    "expo-status-bar": "~3.0.9",
+    "express": "^5.2.1",
+    "mongoose": "^9.7.0",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "react-native": "0.81.5",
+    "react-native-web": "^0.21.0"
+  },
+  "private": true,
+  "devDependencies": {
+    "electron": "^41.2.1",
+    "electron-builder": "^26.8.1",
+    "electron-updater": "^6.8.3",
+    "eslint": "^9.0.0",
+    "eslint-config-expo": "~10.0.0"
+  },
+  "build": {
+    "appId": "com.coachmgr.dashboard",
+    "productName": "CoachMgr",
+    "files": [
+      "dist/**/*",
+      "server/**/*",
+      "main-electron.js",
+      "package.json",
+      "!node_modules/react-native/**/*",
+      "!node_modules/expo/**/*",
+      "!node_modules/@expo/**/*",
+      "!node_modules/react-native-web/**/*"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "extraMetadata": {
+      "main": "main-electron.js"
+    }
+  }
+}
