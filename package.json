@@ -38,6 +38,11 @@
   "build": {
     "appId": "com.coachmgr.dashboard",
     "productName": "CoachMgr",
+    "publish": {
+      "provider": "github",
+      "owner": "javivi-prgs",
+      "repo": "CoachMgr"
+    },
     "files": [
       "dist/**/*",
       "server/**/*",

@@ -1,6 +1,7 @@
 const { app, BrowserWindow } = require('electron');
 const path = require('path');
 const { fork } = require('child_process');
+const { autoUpdater } = require('electron-updater');
 
 let serverProcess = null;
 let mainWindow = null;
@@ -55,6 +56,9 @@ function createWindow() {
 app.whenReady().then(() => {
   startBackend();
   createWindow();
+
+  // Check for updates and notify the user silently
+  autoUpdater.checkForUpdatesAndNotify();
 
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) {
