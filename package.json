@@ -58,6 +58,9 @@
       "target": "nsis",
       "icon": "assets/icon.png"
     },
+    "nsis": {
+      "artifactName": "${productName}.${ext}"
+    },
     "extraMetadata": {
       "main": "main-electron.js"
     }
