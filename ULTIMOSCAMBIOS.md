@@ -1,5 +1,14 @@
 # Últimos Cambios — Unificación Modo Oscuro y Corrección de App.js
 
+## [2026-06-20] Formulario de Registro Público e Importación de Clientes
+- **Cuestionario Web Público (form.html)**: Creada una página web moderna y responsiva en `/public/form.html` para recopilar datos físicos (peso, altura, género, edad) y médicos/salud (lesiones, molestias, alergias, otros) de los alumnos. El formulario se asocia de forma dinámica al Coach mediante un parámetro de URL `?coachId=...`.
+- **Endpoints REST**: Se ha añadido la ruta pública `POST /api/pending-clients` para el envío del cuestionario y las rutas protegidas `GET /api/pending-clients` y `DELETE /api/pending-clients/:id` para la gestión en la app por parte del Coach.
+- **Base de Datos Ampliada**: El modelo de datos de `Client` se ha ampliado en MongoDB (`Client.js`) y en base de datos local JSON (`localDb.js`) para almacenar esta nueva información física y médica.
+- **Panel de Control (App.js)**:
+  - Añadida una nueva sección "Solicitudes" en el menú lateral de la app con un badge numérico dinámico que lista las solicitudes pendientes, permitiendo al Coach revisar todos los datos físicos y de salud e importarlos como clientes con un solo clic.
+  - Añadida una tarjeta dedicada "Datos Físicos y de Salud" en la ficha del cliente seleccionado para mostrar toda su información médica de forma integrada.
+  - Implementada una sección en "Configuración" para copiar fácilmente el enlace personalizado del cuestionario para los alumnos.
+
 ## [2026-06-14] Base de datos local JSON y corrección de rutas de actualización
 - **Base de datos local JSON (db.json)**: Ante fallos de conexión con MongoDB Atlas (ej. por dominio no existente / problemas de DNS), el backend ahora conmuta automáticamente a un almacenamiento local JSON (`server/db.json`) para que el inicio de sesión y registro sigan funcionando sin internet/configuración adicional.
 - **Implementación de Ruta PUT**: Se ha creado la ruta de actualización `/api/clients/:id` en el Express server (`server/index.js`) para soportar correctamente el guardado de rutinas, dietas y pagos desde la aplicación móvil.

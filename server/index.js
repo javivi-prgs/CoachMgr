@@ -10,8 +10,10 @@ app.use(express.json());
 const PORT = 3000;
 
 // Import Models & Packages
+const path = require('path');
 const ClientModel = require('./models/Client');
 const UserModel = require('./models/User');
+const PendingClientModel = require('./models/PendingClient');
 const localDb = require('./localDb');
 const bcrypt = require('bcryptjs');
 
@@ -35,6 +37,13 @@ function getUserDb() {
 function getClientDb() {
     return useLocalDb ? localDb.Client : ClientModel;
 }
+
+function getPendingClientDb() {
+    return useLocalDb ? localDb.PendingClient : PendingClientModel;
+}
+
+// Servir archivos estáticos del formulario de forma pública
+app.use('/public', express.static(path.join(__dirname, 'public')));
 
 // ------------------------------------------------------------------
 // AUTHENTICATION ROUTES
@@ -173,7 +182,10 @@ app.get('/api/clients', async (req, res) => {
 // API Route to Create a New Client
 app.post('/api/clients', async (req, res) => {
     try {
-        const { name, apellidos, edad, servicio, ownerId } = req.body;
+        const {
+            name, apellidos, edad, servicio, ownerId,
+            genero, peso, altura, molestiaMuscular, lesion, alergiaComida, otros
+        } = req.body;
 
         // Validation basic
         if (!name || !apellidos || !edad || !servicio || !ownerId) {
@@ -189,9 +201,16 @@ app.post('/api/clients', async (req, res) => {
                 apellidos,
                 edad: Number(edad),
                 servicio,
-                zona1Texto: `Cliente ${servicio.toUpperCase()}`,
-                zona2Texto: `Edad: ${edad} años`,
+                zona1Texto: `[]`,
+                zona2Texto: `[]`,
                 cosasInfTexto: 'Nuevo registro',
+                genero: genero || '',
+                peso: Number(peso) || 0,
+                altura: Number(altura) || 0,
+                molestiaMuscular: molestiaMuscular || '',
+                lesion: lesion || '',
+                alergiaComida: alergiaComida || '',
+                otros: otros || '',
                 ownerId
             });
         } else {
@@ -200,9 +219,16 @@ app.post('/api/clients', async (req, res) => {
                 apellidos,
                 edad: Number(edad),
                 servicio,
-                zona1Texto: `Cliente ${servicio.toUpperCase()}`,
-                zona2Texto: `Edad: ${edad} años`,
+                zona1Texto: `[]`,
+                zona2Texto: `[]`,
                 cosasInfTexto: 'Nuevo registro',
+                genero: genero || '',
+                peso: Number(peso) || 0,
+                altura: Number(altura) || 0,
+                molestiaMuscular: molestiaMuscular || '',
+                lesion: lesion || '',
+                alergiaComida: alergiaComida || '',
+                otros: otros || '',
                 ownerId
             });
             savedClient = await newClient.save();
@@ -214,6 +240,114 @@ app.post('/api/clients', async (req, res) => {
         res.status(500).json({ error: 'Failed to create client' });
     }
 });
+
+// ------------------------------------------------------------------
+// PENDING CLIENT (FORM SUBMISSIONS) ROUTES
+// ------------------------------------------------------------------
+
+// API Route to submit client form (Public, no auth needed but requires coach/ownerId)
+app.post('/api/pending-clients', async (req, res) => {
+    try {
+        const {
+            name, apellidos, edad, genero, peso, altura,
+            servicio, molestiaMuscular, lesion, alergiaComida, otros, ownerId
+        } = req.body;
+
+        if (!name || !apellidos || !edad || !servicio || !ownerId) {
+            return res.status(400).json({ error: 'Nombre, apellidos, edad, servicio y ownerId son obligatorios.' });
+        }
+
+        const PendingDb = getPendingClientDb();
+        let savedPending;
+
+        if (useLocalDb) {
+            savedPending = await PendingDb.create({
+                name,
+                apellidos,
+                edad: Number(edad),
+                genero: genero || '',
+                peso: Number(peso) || 0,
+                altura: Number(altura) || 0,
+                servicio,
+                molestiaMuscular: molestiaMuscular || '',
+                lesion: lesion || '',
+                alergiaComida: alergiaComida || '',
+                otros: otros || '',
+                ownerId
+            });
+        } else {
+            const newPending = new PendingClientModel({
+                name,
+                apellidos,
+                edad: Number(edad),
+                genero: genero || '',
+                peso: Number(peso) || 0,
+                altura: Number(altura) || 0,
+                servicio,
+                molestiaMuscular: molestiaMuscular || '',
+                lesion: lesion || '',
+                alergiaComida: alergiaComida || '',
+                otros: otros || '',
+                ownerId
+            });
+            savedPending = await newPending.save();
+        }
+
+        res.status(201).json(savedPending);
+    } catch (error) {
+        console.error('Error creating pending client:', error);
+        res.status(500).json({ error: 'Fallo al enviar la solicitud.' });
+    }
+});
+
+// API Route to get all pending client submissions for a specific Coach
+app.get('/api/pending-clients', async (req, res) => {
+    try {
+        const { ownerId } = req.query;
+        if (!ownerId) {
+            return res.status(400).json({ error: 'ownerId es requerido' });
+        }
+
+        const PendingDb = getPendingClientDb();
+        let pendingList;
+
+        if (useLocalDb) {
+            pendingList = await PendingDb.find({ ownerId });
+        } else {
+            pendingList = await PendingClientModel.find({ ownerId }).sort({ createdAt: -1 });
+        }
+
+        res.json(pendingList);
+    } catch (error) {
+        console.error('Error fetching pending clients:', error);
+        res.status(500).json({ error: 'Fallo al obtener solicitudes pendientes.' });
+    }
+});
+
+// API Route to delete a pending client submission (imported or rejected)
+app.delete('/api/pending-clients/:id', async (req, res) => {
+    try {
+        const { id } = req.params;
+        const PendingDb = getPendingClientDb();
+        let deletedPending;
+
+        if (useLocalDb) {
+            deletedPending = await PendingDb.findByIdAndDelete(id);
+        } else {
+            deletedPending = await PendingClientModel.findByIdAndDelete(id);
+        }
+
+        if (!deletedPending) {
+            return res.status(404).json({ error: 'Solicitud no encontrada.' });
+        }
+
+        res.json({ message: 'Solicitud eliminada correctamente.', id });
+    } catch (error) {
+        console.error('Error deleting pending client:', error);
+        res.status(500).json({ error: 'Fallo al eliminar solicitud.' });
+    }
+});
+
 
 // API Route to Update a Client
 app.put('/api/clients/:id', async (req, res) => {

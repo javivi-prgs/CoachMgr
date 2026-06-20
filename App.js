@@ -92,6 +92,12 @@ export default function App() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isDarkMode, setIsDarkMode] = useState(false);
 
+  // Estados para solicitudes de registro públicas
+  const [pendingClients, setPendingClients] = useState([]);
+  const [pendingModalVisible, setPendingModalVisible] = useState(false);
+  const [selectedPending, setSelectedPending] = useState(null);
+  const [isFetchingPending, setIsFetchingPending] = useState(false);
+
   const theme = isDarkMode ? COLORS.dark : COLORS.light;
 
   // Reemplaza "localhost" por la IP local de tu ordenador si pruebas en un dispositivo físico
@@ -122,6 +128,7 @@ export default function App() {
   useEffect(() => {
     if (currentUser) {
       fetchClients();
+      fetchPendingClients();
       loadRoutineTemplates();
       loadDietTemplates();
     }
@@ -199,6 +206,96 @@ export default function App() {
       console.error('Error fetching clients:', error);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const fetchPendingClients = async () => {
+    if (!currentUser) return;
+    setIsFetchingPending(true);
+    try {
+      const response = await fetch(`${AUTH_URL}/pending-clients?ownerId=${currentUser.userId}`);
+      if (response.ok) {
+        const data = await response.json();
+        setPendingClients(data);
+      }
+    } catch (error) {
+      console.error('Error fetching pending clients:', error);
+    } finally {
+      setIsFetchingPending(false);
+    }
+  };
+
+  const handleImportPendingClient = async (pending) => {
+    setIsSubmitting(true);
+    try {
+      const response = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: pending.name,
+          apellidos: pending.apellidos,
+          edad: pending.edad,
+          servicio: pending.servicio,
+          genero: pending.genero || '',
+          peso: pending.peso || 0,
+          altura: pending.altura || 0,
+          molestiaMuscular: pending.molestiaMuscular || '',
+          lesion: pending.lesion || '',
+          alergiaComida: pending.alergiaComida || '',
+          otros: pending.otros || '',
+          ownerId: currentUser.userId
+        })
+      });
+
+      if (response.ok) {
+        const createdClient = await response.json();
+
+        // Eliminar de solicitudes pendientes
+        await fetch(`${AUTH_URL}/pending-clients/${pending._id}`, {
+          method: 'DELETE'
+        });
+
+        const newClientsList = [createdClient, ...clients];
+        setClients(newClientsList);
+        setFilteredClients(newClientsList);
+        setSelectedClient(createdClient);
+
+        const updatedPending = pendingClients.filter(p => p._id !== pending._id);
+        setPendingClients(updatedPending);
+        setSelectedPending(null);
+        setPendingModalVisible(false);
+        Alert.alert('Éxito', `Cliente ${pending.name} importado correctamente.`);
+      } else {
+        Alert.alert('Error', 'Fallo al guardar el cliente en el servidor.');
+      }
+    } catch (error) {
+      console.error('Error importing pending client:', error);
+      Alert.alert('Error', 'No se pudo conectar al servidor para importar el cliente.');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleDeletePendingClient = async (pendingId) => {
+    setIsSubmitting(true);
+    try {
+      const response = await fetch(`${AUTH_URL}/pending-clients/${pendingId}`, {
+        method: 'DELETE'
+      });
+
+      if (response.ok) {
+        const updatedPending = pendingClients.filter(p => p._id !== pendingId);
+        setPendingClients(updatedPending);
+        setSelectedPending(null);
+        Alert.alert('Éxito', 'Solicitud eliminada correctamente.');
+      } else {
+        Alert.alert('Error', 'Fallo al eliminar la solicitud del servidor.');
+      }
+    } catch (error) {
+      console.error('Error deleting pending client:', error);
+      Alert.alert('Error', 'No se pudo conectar al servidor para eliminar la solicitud.');
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -1108,6 +1205,169 @@ export default function App() {
   );
 
   // -----------------------------------------------------
+  // VISTA DE SOLICITUDES DE REGISTRO PENDIENTES
+  // -----------------------------------------------------
+  const PendingSubmissionsView = () => (
+    <View style={[styles.configContainer, { backgroundColor: theme.card, borderColor: theme.border, flex: 1 }]}>
+      <View style={[styles.configHeader, { backgroundColor: theme.card, borderBottomColor: theme.border, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }]}>
+        <Text style={[styles.configTitle, { color: theme.text }]}>Solicitudes de Registro Recibidas</Text>
+        <TouchableOpacity
+          style={[styles.exportBtn, { backgroundColor: theme.accent }]}
+          onPress={fetchPendingClients}
+        >
+          <Text style={[styles.exportBtnText, isDarkMode && { color: '#000' }]}>Actualizar</Text>
+        </TouchableOpacity>
+      </View>
+
+      {isFetchingPending ? (
+        <ActivityIndicator size="large" color={theme.accent} style={{ marginTop: 40 }} />
+      ) : pendingClients.length === 0 ? (
+        <View style={[styles.emptyContainer, { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 40 }]}>
+          <Text style={{ fontSize: 40, marginBottom: 10 }}>📩</Text>
+          <Text style={[styles.emptyListTitle, { color: theme.text }]}>No hay solicitudes</Text>
+          <Text style={[styles.emptyListText, { color: theme.textSecondary, textAlign: 'center', marginTop: 8 }]}>
+            Comparte tu enlace de registro con tus alumnos para ver sus datos aquí.
+          </Text>
+        </View>
+      ) : (
+        <View style={{ flex: 1, flexDirection: 'row' }}>
+          {/* List of submissions */}
+          <View style={{ width: '40%', borderRightWidth: 1, borderRightColor: theme.border }}>
+            <FlatList
+              data={pendingClients}
+              keyExtractor={(item) => item._id}
+              renderItem={({ item }) => (
+                <TouchableOpacity
+                  style={[
+                    styles.clientListItem,
+                    { borderBottomColor: theme.border, padding: 15 },
+                    selectedPending?._id === item._id && { backgroundColor: theme.activeLink }
+                  ]}
+                  onPress={() => setSelectedPending(item)}
+                >
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                    <View style={[styles.avatarCircle, { backgroundColor: item.servicio === 'premium' ? '#F59E0B' : '#3B82F6', width: 35, height: 35, borderRadius: 18, justifyContent: 'center', alignItems: 'center' }]}>
+                      <Text style={[styles.avatarText, { color: '#FFF', fontWeight: 'bold' }]}>{item.name.charAt(0).toUpperCase()}</Text>
+                    </View>
+                    <View style={{ flex: 1 }}>
+                      <Text style={[styles.clientListText, { color: theme.text, fontWeight: '600' }]} numberOfLines={1}>
+                        {item.name} {item.apellidos}
+                      </Text>
+                      <Text style={{ fontSize: 12, color: theme.textSecondary }} numberOfLines={1}>
+                        {item.servicio === 'premium' ? 'Premium ⭐' : 'Normal'} • {item.edad} años
+                      </Text>
+                    </View>
+                  </View>
+                </TouchableOpacity>
+              )}
+            />
+          </View>
+
+          {/* Details of selected submission */}
+          <View style={{ width: '60%', padding: 20 }}>
+            {selectedPending ? (
+              <ScrollView contentContainerStyle={{ paddingBottom: 30 }}>
+                <Text style={{ fontSize: 22, fontWeight: 'bold', color: theme.text, marginBottom: 5 }}>
+                  {selectedPending.name} {selectedPending.apellidos}
+                </Text>
+                <Text style={{ fontSize: 13, color: theme.textSecondary, marginBottom: 20 }}>
+                  Enviado el: {new Date(selectedPending.createdAt).toLocaleDateString('es-ES')} a las {new Date(selectedPending.createdAt).toLocaleTimeString('es-ES', {hour: '2-digit', minute:'2-digit'})}
+                </Text>
+
+                <View style={{ gap: 15 }}>
+                  <View style={{ flexDirection: 'row', gap: 15 }}>
+                    <View style={{ flex: 1, backgroundColor: theme.bg, padding: 12, borderRadius: 10 }}>
+                      <Text style={{ fontSize: 11, color: theme.textSecondary, fontWeight: 'bold' }}>EDAD</Text>
+                      <Text style={{ fontSize: 16, fontWeight: 'bold', color: theme.text, marginTop: 4 }}>{selectedPending.edad} años</Text>
+                    </View>
+                    <View style={{ flex: 1, backgroundColor: theme.bg, padding: 12, borderRadius: 10 }}>
+                      <Text style={{ fontSize: 11, color: theme.textSecondary, fontWeight: 'bold' }}>GÉNERO</Text>
+                      <Text style={{ fontSize: 16, fontWeight: 'bold', color: theme.text, marginTop: 4 }}>{selectedPending.genero || 'No indicado'}</Text>
+                    </View>
+                  </View>
+
+                  <View style={{ flexDirection: 'row', gap: 15 }}>
+                    <View style={{ flex: 1, backgroundColor: theme.bg, padding: 12, borderRadius: 10 }}>
+                      <Text style={{ fontSize: 11, color: theme.textSecondary, fontWeight: 'bold' }}>PESO</Text>
+                      <Text style={{ fontSize: 16, fontWeight: 'bold', color: theme.text, marginTop: 4 }}>{selectedPending.peso ? `${selectedPending.peso} kg` : 'No indicado'}</Text>
+                    </View>
+                    <View style={{ flex: 1, backgroundColor: theme.bg, padding: 12, borderRadius: 10 }}>
+                      <Text style={{ fontSize: 11, color: theme.textSecondary, fontWeight: 'bold' }}>ALTURA</Text>
+                      <Text style={{ fontSize: 16, fontWeight: 'bold', color: theme.text, marginTop: 4 }}>{selectedPending.altura ? `${selectedPending.altura} cm` : 'No indicado'}</Text>
+                    </View>
+                  </View>
+
+                  <View style={{ backgroundColor: theme.bg, padding: 12, borderRadius: 10 }}>
+                    <Text style={{ fontSize: 11, color: theme.textSecondary, fontWeight: 'bold', marginBottom: 4 }}>TIPO DE SERVICIO SOLICITADO</Text>
+                    <Text style={{ fontSize: 15, fontWeight: 'bold', color: selectedPending.servicio === 'premium' ? '#F59E0B' : theme.accent }}>
+                      {selectedPending.servicio === 'premium' ? 'Premium ⭐' : 'Normal'}
+                    </Text>
+                  </View>
+
+                  <View style={{ backgroundColor: theme.bg, padding: 12, borderRadius: 10 }}>
+                    <Text style={{ fontSize: 11, color: theme.textSecondary, fontWeight: 'bold', marginBottom: 4 }}>MOLESTIAS MUSCULARES</Text>
+                    <Text style={{ fontSize: 14, color: theme.text, lineHeight: 20 }}>{selectedPending.molestiaMuscular || 'Ninguna indicada.'}</Text>
+                  </View>
+
+                  <View style={{ backgroundColor: theme.bg, padding: 12, borderRadius: 10 }}>
+                    <Text style={{ fontSize: 11, color: theme.textSecondary, fontWeight: 'bold', marginBottom: 4 }}>LESIONES MÉDICAS</Text>
+                    <Text style={{ fontSize: 14, color: theme.text, lineHeight: 20 }}>{selectedPending.lesion || 'Ninguna indicada.'}</Text>
+                  </View>
+
+                  <View style={{ backgroundColor: theme.bg, padding: 12, borderRadius: 10 }}>
+                    <Text style={{ fontSize: 11, color: theme.textSecondary, fontWeight: 'bold', marginBottom: 4 }}>ALERGIAS O INTOLERANCIAS ALIMENTARIAS</Text>
+                    <Text style={{ fontSize: 14, color: theme.text, lineHeight: 20 }}>{selectedPending.alergiaComida || 'Ninguna indicada.'}</Text>
+                  </View>
+
+                  <View style={{ backgroundColor: theme.bg, padding: 12, borderRadius: 10 }}>
+                    <Text style={{ fontSize: 11, color: theme.textSecondary, fontWeight: 'bold', marginBottom: 4 }}>OTROS DETALLES / METAS</Text>
+                    <Text style={{ fontSize: 14, color: theme.text, lineHeight: 20 }}>{selectedPending.otros || 'Ninguno indicado.'}</Text>
+                  </View>
+                </View>
+
+                {/* Import / Reject actions */}
+                <View style={{ flexDirection: 'row', gap: 15, marginTop: 30, marginBottom: 20 }}>
+                  <TouchableOpacity
+                    style={{ flex: 1, backgroundColor: '#10B981', padding: 14, borderRadius: 10, alignItems: 'center', justifyContent: 'center', elevation: 2 }}
+                    onPress={() => handleImportPendingClient(selectedPending)}
+                  >
+                    <Text style={{ color: '#FFF', fontWeight: 'bold', fontSize: 15 }}>Importar Cliente</Text>
+                  </TouchableOpacity>
+
+                  <TouchableOpacity
+                    style={{ backgroundColor: '#EF4444', padding: 14, borderRadius: 10, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 20, elevation: 2 }}
+                    onPress={() => {
+                      Alert.alert(
+                        'Rechazar Solicitud',
+                        '¿Estás seguro de que quieres eliminar esta solicitud?',
+                        [
+                          { text: 'Cancelar', style: 'cancel' },
+                          { text: 'Eliminar', style: 'destructive', onPress: () => handleDeletePendingClient(selectedPending._id) }
+                        ]
+                      );
+                    }}
+                  >
+                    <Text style={{ color: '#FFF', fontWeight: 'bold', fontSize: 15 }}>Rechazar</Text>
+                  </TouchableOpacity>
+                </View>
+              </ScrollView>
+            ) : (
+              <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+                <Text style={{ fontSize: 50, marginBottom: 15 }}>👈</Text>
+                <Text style={{ fontSize: 15, color: theme.textSecondary, textAlign: 'center', maxWidth: 300, lineHeight: 22 }}>
+                  Selecciona una solicitud de la lista lateral para ver su cuestionario de salud e importarlo.
+                </Text>
+              </View>
+            )}
+          </View>
+        </View>
+      )}
+    </View>
+  );
+
+  // -----------------------------------------------------
+
+  // -----------------------------------------------------
   // PANTALLA DE AUTENTICACIÓN → componente extraído
   // -----------------------------------------------------
   if (!currentUser) {
@@ -1180,19 +1440,39 @@ export default function App() {
           {/* SIDE MENU (BOTTOM OF SIDEBAR) */}
           <View style={[styles.sideMenu, { backgroundColor: theme.sidebar, borderColor: theme.border }]}>
             <TouchableOpacity
-              style={[styles.sideMenuItem, !showConfig && { backgroundColor: theme.activeLink }]}
+              style={[styles.sideMenuItem, !showConfig && !pendingModalVisible && { backgroundColor: theme.activeLink }]}
               onPress={() => {
                 setShowConfig(false);
                 setSelectedClient(null);
+                setPendingModalVisible(false);
               }}
             >
-              <Text style={[styles.sideMenuIcon, !showConfig && { opacity: 1 }, isDarkMode && { opacity: 0.8 }]}>🏠</Text>
-              <Text style={[styles.sideMenuText, { color: !showConfig ? theme.accent : theme.textSecondary }]}>Inicio</Text>
+              <Text style={[styles.sideMenuIcon, !showConfig && !pendingModalVisible && { opacity: 1 }, isDarkMode && { opacity: 0.8 }]}>🏠</Text>
+              <Text style={[styles.sideMenuText, { color: !showConfig && !pendingModalVisible ? theme.accent : theme.textSecondary }]}>Inicio</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={[styles.sideMenuItem, pendingModalVisible && { backgroundColor: theme.activeLink }]}
+              onPress={() => {
+                setPendingModalVisible(true);
+                fetchPendingClients();
+              }}
+            >
+              <Text style={[styles.sideMenuIcon, pendingModalVisible && { opacity: 1 }, isDarkMode && { opacity: 0.8 }]}>📩</Text>
+              <Text style={[styles.sideMenuText, { color: pendingModalVisible ? theme.accent : theme.textSecondary }]}>Solicitudes</Text>
+              {pendingClients.length > 0 && (
+                <View style={styles.pendingBadge}>
+                  <Text style={styles.pendingBadgeText}>{pendingClients.length}</Text>
+                </View>
+              )}
             </TouchableOpacity>
 
             <TouchableOpacity
               style={[styles.sideMenuItem, showConfig && { backgroundColor: theme.activeLink }]}
-              onPress={() => setShowConfig(true)}
+              onPress={() => {
+                setShowConfig(true);
+                setPendingModalVisible(false);
+              }}
             >
               <Text style={[styles.sideMenuIcon, showConfig && { opacity: 1 }, isDarkMode && { opacity: 0.8 }]}>⚙️</Text>
               <Text style={[styles.sideMenuText, { color: showConfig ? theme.accent : theme.textSecondary }]}>Configuración</Text>
@@ -1202,7 +1482,9 @@ export default function App() {
 
         {/* --- RIGHT MAIN CONTENT AREA --- */}
         <View style={[styles.mainContentArea, { backgroundColor: theme.bg }]}>
-          {!showConfig ? (
+          {pendingModalVisible ? (
+            <PendingSubmissionsView />
+          ) : !showConfig ? (
             !selectedClient ? (
               <HomeView />
             ) : (
@@ -1258,6 +1540,56 @@ export default function App() {
                       >
                         <Text style={[styles.modifyPaymentBtnTextSmall, isDarkMode && { color: '#000' }]}>Modificar Pago</Text>
                       </TouchableOpacity>
+                    </View>
+                  </View>
+
+                  {/* NUEVA TARJETA: DATOS FÍSICOS Y DE SALUD */}
+                  <View style={[styles.cardContainer, { backgroundColor: theme.card, borderColor: theme.border, marginBottom: 25, padding: 15, borderRadius: 12, borderWidth: 1 }]}>
+                    <View style={{ borderBottomWidth: 1, borderBottomColor: theme.border, paddingBottom: 8, marginBottom: 12 }}>
+                      <Text style={{ fontSize: 13, fontWeight: 'bold', color: theme.textSecondary, letterSpacing: 0.5 }}>DATOS FÍSICOS Y DE SALUD</Text>
+                    </View>
+                    
+                    <View style={{ flexDirection: 'row', gap: 15, marginBottom: 12 }}>
+                      <View style={{ flex: 1, backgroundColor: theme.bg, padding: 10, borderRadius: 8 }}>
+                        <Text style={{ fontSize: 10, color: theme.textSecondary, fontWeight: 'bold' }}>EDAD</Text>
+                        <Text style={{ fontSize: 14, fontWeight: 'bold', color: theme.text, marginTop: 2 }}>{selectedClient?.edad || '-'} años</Text>
+                      </View>
+                      <View style={{ flex: 1, backgroundColor: theme.bg, padding: 10, borderRadius: 8 }}>
+                        <Text style={{ fontSize: 10, color: theme.textSecondary, fontWeight: 'bold' }}>GÉNERO</Text>
+                        <Text style={{ fontSize: 14, fontWeight: 'bold', color: theme.text, marginTop: 2 }}>{selectedClient?.genero || 'No indicado'}</Text>
+                      </View>
+                      <View style={{ flex: 1, backgroundColor: theme.bg, padding: 10, borderRadius: 8 }}>
+                        <Text style={{ fontSize: 10, color: theme.textSecondary, fontWeight: 'bold' }}>PESO</Text>
+                        <Text style={{ fontSize: 14, fontWeight: 'bold', color: theme.text, marginTop: 2 }}>{selectedClient?.peso ? `${selectedClient.peso} kg` : 'No indicado'}</Text>
+                      </View>
+                      <View style={{ flex: 1, backgroundColor: theme.bg, padding: 10, borderRadius: 8 }}>
+                        <Text style={{ fontSize: 10, color: theme.textSecondary, fontWeight: 'bold' }}>ALTURA</Text>
+                        <Text style={{ fontSize: 14, fontWeight: 'bold', color: theme.text, marginTop: 2 }}>{selectedClient?.altura ? `${selectedClient.altura} cm` : 'No indicado'}</Text>
+                      </View>
+                    </View>
+
+                    <View style={{ gap: 8 }}>
+                      <View style={{ backgroundColor: theme.bg, padding: 10, borderRadius: 8 }}>
+                        <Text style={{ fontSize: 10, color: theme.textSecondary, fontWeight: 'bold', marginBottom: 2 }}>MOLESTIAS MUSCULARES</Text>
+                        <Text style={{ fontSize: 13, color: theme.text }}>{selectedClient?.molestiaMuscular || 'Ninguna indicada.'}</Text>
+                      </View>
+
+                      <View style={{ backgroundColor: theme.bg, padding: 10, borderRadius: 8 }}>
+                        <Text style={{ fontSize: 10, color: theme.textSecondary, fontWeight: 'bold', marginBottom: 2 }}>LESIONES</Text>
+                        <Text style={{ fontSize: 13, color: theme.text }}>{selectedClient?.lesion || 'Ninguna indicada.'}</Text>
+                      </View>
+
+                      <View style={{ backgroundColor: theme.bg, padding: 10, borderRadius: 8 }}>
+                        <Text style={{ fontSize: 10, color: theme.textSecondary, fontWeight: 'bold', marginBottom: 2 }}>ALERGIAS O INTOLERANCIAS</Text>
+                        <Text style={{ fontSize: 13, color: theme.text }}>{selectedClient?.alergiaComida || 'Ninguna indicada.'}</Text>
+                      </View>
+
+                      {selectedClient?.otros ? (
+                        <View style={{ backgroundColor: theme.bg, padding: 10, borderRadius: 8 }}>
+                          <Text style={{ fontSize: 10, color: theme.textSecondary, fontWeight: 'bold', marginBottom: 2 }}>NOTAS / OTROS</Text>
+                          <Text style={{ fontSize: 13, color: theme.text }}>{selectedClient.otros}</Text>
+                        </View>
+                      ) : null}
                     </View>
                   </View>
 
@@ -1392,6 +1724,36 @@ export default function App() {
                         <Text style={[styles.sessionBadgeText, isDarkMode && { color: '#10B981' }]}>Sesión Activa</Text>
                       </View>
                     </View>
+                  </View>
+                </View>
+
+                {/* SECCIÓN REGISTRO DE ALUMNOS */}
+                <View style={[styles.configSection, { backgroundColor: theme.bg, borderColor: theme.border }]}>
+                  <Text style={[styles.sectionTitle, { color: theme.textSecondary }]}>REGISTRO DE ALUMNOS</Text>
+                  <Text style={{ fontSize: 13, color: theme.textSecondary, marginBottom: 12, lineHeight: 18 }}>
+                    Comparte este enlace con tus alumnos para que rellenen su información física y de salud de forma remota. Las solicitudes enviadas aparecerán en la pestaña "Solicitudes".
+                  </Text>
+                  <View style={{ flexDirection: 'row', gap: 10, alignItems: 'center' }}>
+                    <TextInput
+                      style={[styles.modalInput, { flex: 1, marginBottom: 0, backgroundColor: theme.card, borderColor: theme.inputBorder, color: theme.text, fontSize: 12 }]}
+                      value={`http://localhost:3000/public/form.html?coachId=${currentUser?.userId}`}
+                      editable={false}
+                      selectTextOnFocus={true}
+                      {...(Platform.OS === 'web' && { outlineStyle: 'none' })}
+                    />
+                    <TouchableOpacity
+                      style={{ backgroundColor: theme.accent, padding: 12, borderRadius: 10 }}
+                      onPress={() => {
+                        if (Platform.OS === 'web') {
+                          navigator.clipboard.writeText(`http://localhost:3000/public/form.html?coachId=${currentUser?.userId}`);
+                          Alert.alert('Éxito', 'Enlace copiado al portapapeles.');
+                        } else {
+                          Alert.alert('Enlace de Registro', `Comparte esta URL:\nhttp://localhost:3000/public/form.html?coachId=${currentUser?.userId}`);
+                        }
+                      }}
+                    >
+                      <Text style={{ color: isDarkMode ? '#000' : '#FFF', fontWeight: 'bold' }}>Copiar</Text>
+                    </TouchableOpacity>
                   </View>
                 </View>
 
@@ -3585,5 +3947,20 @@ const styles = StyleSheet.create({
     marginTop: 10,
     marginBottom: 40,
     fontWeight: '600',
+  },
+  pendingBadge: {
+    backgroundColor: '#EF4444',
+    borderRadius: 10,
+    minWidth: 18,
+    height: 18,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginLeft: 8,
+    paddingHorizontal: 4
+  },
+  pendingBadgeText: {
+    color: '#FFF',
+    fontSize: 9,
+    fontWeight: 'bold'
   },
 });

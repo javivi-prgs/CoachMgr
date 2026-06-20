@@ -8,12 +8,16 @@ const DB_PATH = process.env.ELECTRON_USER_DATA_PATH
 function readDb() {
     try {
         if (!fs.existsSync(DB_PATH)) {
-            const initialData = { users: [], clients: [] };
+            const initialData = { users: [], clients: [], pendingClients: [] };
             fs.writeFileSync(DB_PATH, JSON.stringify(initialData, null, 2), 'utf8');
             return initialData;
         }
         const data = fs.readFileSync(DB_PATH, 'utf8');
-        return JSON.parse(data);
+        const parsed = JSON.parse(data);
+        if (!parsed.pendingClients) {
+            parsed.pendingClients = [];
+        }
+        return parsed;
     } catch (error) {
         console.error('Error reading local JSON database:', error);
         return { users: [], clients: [] };
@@ -69,6 +73,13 @@ const Client = {
             zona2Texto: 'Información de la zona 2',
             cosasInfTexto: 'Información adicional',
             servicio: 'normal',
+            genero: '',
+            peso: 0,
+            altura: 0,
+            molestiaMuscular: '',
+            lesion: '',
+            alergiaComida: '',
+            otros: '',
             ...clientData,
             createdAt: new Date().toISOString(),
             updatedAt: new Date().toISOString()
@@ -103,7 +114,52 @@ const Client = {
     }
 };
 
+const PendingClient = {
+    async find(query) {
+        const db = readDb();
+        let filtered = db.pendingClients || [];
+        if (query && query.ownerId) {
+            filtered = filtered.filter(c => c.ownerId === query.ownerId);
+        }
+        return filtered.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    },
+    async create(pendingClientData) {
+        const db = readDb();
+        if (!db.pendingClients) {
+            db.pendingClients = [];
+        }
+        const newPending = {
+            _id: 'local_p_' + Math.random().toString(36).substr(2, 9),
+            genero: '',
+            peso: 0,
+            altura: 0,
+            molestiaMuscular: '',
+            lesion: '',
+            alergiaComida: '',
+            otros: '',
+            ...pendingClientData,
+            createdAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString()
+        };
+        db.pendingClients.push(newPending);
+        writeDb(db);
+        return newPending;
+    },
+    async findByIdAndDelete(id) {
+        const db = readDb();
+        if (!db.pendingClients) return null;
+        const index = db.pendingClients.findIndex(c => c._id === id);
+        if (index === -1) {
+            return null;
+        }
+        const deleted = db.pendingClients.splice(index, 1)[0];
+        writeDb(db);
+        return deleted;
+    }
+};
+
 module.exports = {
     User,
-    Client
+    Client,
+    PendingClient
 };

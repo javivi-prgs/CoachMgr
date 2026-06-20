@@ -31,6 +31,34 @@ const clientSchema = new mongoose.Schema({
         type: String,
         default: 'Información adicional',
     },
+    genero: {
+        type: String,
+        default: '',
+    },
+    peso: {
+        type: Number,
+        default: 0,
+    },
+    altura: {
+        type: Number,
+        default: 0,
+    },
+    molestiaMuscular: {
+        type: String,
+        default: '',
+    },
+    lesion: {
+        type: String,
+        default: '',
+    },
+    alergiaComida: {
+        type: String,
+        default: '',
+    },
+    otros: {
+        type: String,
+        default: '',
+    },
     ownerId: {
         type: mongoose.Schema.Types.ObjectId,
         ref: 'User',
