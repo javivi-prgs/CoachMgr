@@ -36,6 +36,195 @@ const COLORS = {
   }
 };
 
+const LOCALES = {
+  es: {
+    inicio: 'Inicio',
+    solicitudes: 'Solicitudes',
+    configuracion: 'Configuración',
+    nuevo: '+ Nuevo',
+    buscarClientes: 'Buscar clientes...',
+    sinResultados: 'Sin resultados',
+    noClientes: 'No se encontraron clientes.',
+    cerrarSesion: 'Cerrar Sesión',
+    pagosYCuota: 'PAGOS Y CUOTA',
+    diaPago: 'Día de pago:',
+    pendiente: 'Pendiente',
+    cuota: 'Cuota',
+    modificarPago: 'Modificar Pago',
+    datosFisicos: 'DATOS FÍSICOS Y DE SALUD',
+    edad: 'EDAD',
+    genero: 'GÉNERO',
+    peso: 'PESO',
+    altura: 'ALTURA',
+    molestias: 'MOLESTIAS MUSCULARES',
+    lesiones: 'LESIONES',
+    alergias: 'ALERGIAS O INTOLERANCIAS',
+    notasOtros: 'NOTAS / OTROS',
+    modificarDatos: 'Modificar Datos',
+    rutinaEntrenamiento: 'RUTINA DE ENTRENAMIENTO',
+    sinRutina: 'No se ha asignado ninguna rutina todavía.',
+    gestionarRutina: 'Gestionar Rutina',
+    estrategiaNutricional: 'ESTRATEGIA NUTRICIONAL',
+    sinDieta: 'No se ha asignado ninguna dieta todavía.',
+    modificarDieta: 'Modificar Dieta',
+    plantillaBase: 'Plantilla Base',
+    crearNuevaPlantilla: 'Crear nueva Plantilla',
+    borrarCliente: 'Borrar Cliente',
+    perfilEntrenador: 'PERFIL DEL ENTRENADOR',
+    sesionActiva: 'Sesión Activa',
+    registroAlumnos: 'REGISTRO DE ALUMNOS',
+    registroAlumnosDesc: 'Comparte este enlace con tus alumnos para que rellenen su información física y de salud de forma remota. Las solicitudes enviadas aparecerán en la pestaña "Solicitudes".',
+    copiar: 'Copiar',
+    apariencia: 'APARIENCIA',
+    modoOscuro: 'Modo Oscuro',
+    cuentaSeguridad: 'CUENTA Y SEGURIDAD',
+    idiomaApp: 'IDIOMA DE LA APLICACIÓN',
+    idiomaDesc: 'Selecciona el idioma en el que deseas visualizar la interfaz.',
+    solicitudesRecibidas: 'Solicitudes de Registro Recibidas',
+    actualizar: 'Actualizar',
+    noSolicitudes: 'No hay solicitudes',
+    solicitudesDesc: 'Comparte tu enlace de registro con tus alumnos para ver sus datos aquí.',
+    solicitudesListaVacia: 'Selecciona una solicitud de la lista lateral para ver su cuestionario de salud e importarlo.',
+    enviadoEl: 'Enviado el:',
+    tipoServicioSolicitado: 'TIPO DE SERVICIO SOLICITADO',
+    importarCliente: 'Importar Cliente',
+    rechazar: 'Rechazar',
+    guardar: 'Guardar',
+    cancelar: 'Cancelar',
+    modificarDatosFisicosTitulo: 'Modificar Datos Físicos y Médicos',
+    crearNuevoClienteTitulo: 'Crear Nuevo Cliente',
+    nombreInputLabel: 'Nombre',
+    apellidosInputLabel: 'Apellidos',
+    tipoServicioInputLabel: 'Tipo de Servicio',
+    normal: 'Normal',
+    premium: 'Premium ⭐',
+    exito: 'Éxito',
+    copiadoExito: 'Enlace copiado al portapapeles.',
+    guardarPlantillaExito: 'Plantilla de rutina guardada correctamente.',
+    errorNombrePlantilla: 'Por favor, asigne un nombre a la plantilla.',
+    modoOffline: 'Modo Offline',
+    modificarDatosExito: 'Datos físicos y de salud actualizados correctamente.',
+    crearClienteExito: 'Cliente creado correctamente.',
+    clientes: 'Clientes',
+    plantillas: 'Plantillas',
+    premiumLabel: 'Premium',
+    resumenActividad: 'Resumen de Actividad',
+    resumenDesc: 'Bienvenido de nuevo a tu panel de control. Desde aquí puedes gestionar tus rutinas, dietas y el progreso de tus clientes de forma rápida y eficiente.',
+    anadirNuevoClienteBtn: '+ Añadir Nuevo Cliente',
+    exportarBtn: 'Exportar',
+    anos: 'años',
+    noIndicado: 'No indicado',
+    ningunaIndicada: 'Ninguna indicada.',
+    ningunoIndicado: 'Ninguno indicado.',
+    rechazarSolicitudTitulo: 'Rechazar Solicitud',
+    eliminarSolicitudPregunta: '¿Estás seguro de que quieres eliminar esta solicitud?',
+    guardarClienteBtn: 'Guardar Cliente',
+    placeholderEdad: 'Ej. 28',
+    placeholderGenero: 'Ej. Masculino / Femenino',
+    placeholderPeso: 'Ej. 75.5',
+    placeholderAltura: 'Ej. 180',
+    placeholderMolestias: 'Ej. Dolor lumbar al agacharse',
+    placeholderLesiones: 'Ej. Esguince de tobillo crónico',
+    placeholderAlergias: 'Ej. Intolerante a la lactosa',
+    placeholderNotas: 'Ej. Quiere ganar masa muscular',
+    placeholderNombre: 'Ej. Carlos',
+    placeholderApellidos: 'Ej. Pérez Gómez'
+  },
+  en: {
+    inicio: 'Home',
+    solicitudes: 'Requests',
+    configuracion: 'Settings',
+    nuevo: '+ New',
+    buscarClientes: 'Search clients...',
+    sinResultados: 'No results',
+    noClientes: 'No clients found.',
+    cerrarSesion: 'Log Out',
+    pagosYCuota: 'PAYMENTS & PLANS',
+    diaPago: 'Payment day:',
+    pendiente: 'Pending',
+    cuota: 'Plan',
+    modificarPago: 'Modify Payment',
+    datosFisicos: 'PHYSICAL & HEALTH DATA',
+    edad: 'AGE',
+    genero: 'GENDER',
+    peso: 'WEIGHT',
+    altura: 'HEIGHT',
+    molestias: 'MUSCLE DISCOMFORT',
+    lesiones: 'INJURIES',
+    alergias: 'ALLERGIES OR INTOLERANCES',
+    notasOtros: 'NOTES / OTHERS',
+    modificarDatos: 'Modify Data',
+    rutinaEntrenamiento: 'WORKOUT ROUTINE',
+    sinRutina: 'No routine has been assigned yet.',
+    gestionarRutina: 'Manage Routine',
+    estrategiaNutricional: 'NUTRITIONAL STRATEGY',
+    sinDieta: 'No diet has been assigned yet.',
+    modificarDieta: 'Modify Diet',
+    plantillaBase: 'Base Template',
+    crearNuevaPlantilla: 'Create New Template',
+    borrarCliente: 'Delete Client',
+    perfilEntrenador: 'COACH PROFILE',
+    sesionActiva: 'Active Session',
+    registroAlumnos: 'STUDENT REGISTRATION',
+    registroAlumnosDesc: 'Share this link with your students to fill in their physical and health details remotely. Submitted forms will appear in the "Requests" tab.',
+    copiar: 'Copy',
+    apariencia: 'APPEARANCE',
+    modoOscuro: 'Dark Mode',
+    cuentaSeguridad: 'ACCOUNT & SECURITY',
+    idiomaApp: 'APP LANGUAGE',
+    idiomaDesc: 'Select the language you want to display the interface in.',
+    solicitudesRecibidas: 'Registration Requests Received',
+    actualizar: 'Refresh',
+    noSolicitudes: 'No requests',
+    solicitudesDesc: 'Share your registration link with your students to see their data here.',
+    solicitudesListaVacia: 'Select a request from the side list to view and import their health form.',
+    enviadoEl: 'Submitted on:',
+    tipoServicioSolicitado: 'REQUESTED PLAN TYPE',
+    importarCliente: 'Import Client',
+    rechazar: 'Reject',
+    guardar: 'Save',
+    cancelar: 'Cancel',
+    modificarDatosFisicosTitulo: 'Modify Physical & Medical Data',
+    crearNuevoClienteTitulo: 'Create New Client',
+    nombreInputLabel: 'First Name',
+    apellidosInputLabel: 'Last Name',
+    tipoServicioInputLabel: 'Plan Type',
+    normal: 'Normal',
+    premium: 'Premium ⭐',
+    exito: 'Success',
+    copiadoExito: 'Link copied to clipboard.',
+    guardarPlantillaExito: 'Workout template saved successfully.',
+    errorNombrePlantilla: 'Please assign a name to the template.',
+    modoOffline: 'Offline Mode',
+    modificarDatosExito: 'Physical and health data updated successfully.',
+    crearClienteExito: 'Client created successfully.',
+    clientes: 'Clients',
+    plantillas: 'Templates',
+    premiumLabel: 'Premium',
+    resumenActividad: 'Activity Summary',
+    resumenDesc: 'Welcome back to your dashboard. From here you can manage your routines, diets and your clients\' progress quickly and efficiently.',
+    anadirNuevoClienteBtn: '+ Add New Client',
+    exportarBtn: 'Export',
+    anos: 'years',
+    noIndicado: 'Not specified',
+    ningunaIndicada: 'None specified.',
+    ningunoIndicado: 'None specified.',
+    rechazarSolicitudTitulo: 'Reject Request',
+    eliminarSolicitudPregunta: 'Are you sure you want to delete this request?',
+    guardarClienteBtn: 'Save Client',
+    placeholderEdad: 'E.g. 28',
+    placeholderGenero: 'E.g. Male / Female',
+    placeholderPeso: 'E.g. 75.5',
+    placeholderAltura: 'E.g. 180',
+    placeholderMolestias: 'E.g. Lower back pain when bending',
+    placeholderLesiones: 'E.g. Chronic ankle sprain',
+    placeholderAlergias: 'E.g. Lactose intolerant',
+    placeholderNotas: 'E.g. Wants to gain muscle mass',
+    placeholderNombre: 'E.g. John',
+    placeholderApellidos: 'E.g. Smith'
+  }
+};
+
 export default function App() {
   const [clients, setClients] = useState([]);
   const [filteredClients, setFilteredClients] = useState([]);
@@ -111,11 +300,14 @@ export default function App() {
     otros: ''
   });
 
+  const [language, setLanguage] = useState('es');
+  const t = LOCALES[language] || LOCALES.es;
+
   const theme = isDarkMode ? COLORS.dark : COLORS.light;
 
   // Reemplaza "localhost" por la IP local de tu ordenador si pruebas en un dispositivo físico
-  const API_URL = 'http://localhost:3000/api/clients';
-  const AUTH_URL = 'http://localhost:3000/api';
+  const API_URL = 'https://coachmgr.onrender.com/api/clients';
+  const AUTH_URL = 'https://coachmgr.onrender.com/api';
 
   // Check for auto-login on startup
   useEffect(() => {
@@ -131,12 +323,30 @@ export default function App() {
         if (savedTheme !== null) {
           setIsDarkMode(JSON.parse(savedTheme));
         }
+
+        // Cargar preferencia de Idioma
+        const savedLanguage = await AsyncStorage.getItem('@app_language');
+        if (savedLanguage !== null) {
+          setLanguage(savedLanguage);
+        }
       } catch (e) {
-        console.error('Error auto-login/theme:', e);
+        console.error('Error auto-login/theme/lang:', e);
       }
     };
     checkLogin();
   }, []);
+
+  // Guardar preferencia de idioma
+  useEffect(() => {
+    const saveLanguage = async () => {
+      try {
+        await AsyncStorage.setItem('@app_language', language);
+      } catch (e) {
+        console.error('Error saving language:', e);
+      }
+    };
+    saveLanguage();
+  }, [language]);
 
   useEffect(() => {
     if (currentUser) {
@@ -1225,9 +1435,15 @@ export default function App() {
   // HELPER PARA SALUDO DINÁMICO
   const getGreeting = () => {
     const hour = new Date().getHours();
-    if (hour < 12) return '¡Buenos días!';
-    if (hour < 20) return '¡Buenas tardes!';
-    return '¡Buenas noches!';
+    if (language === 'en') {
+      if (hour < 12) return 'Good morning!';
+      if (hour < 20) return 'Good afternoon!';
+      return 'Good evening!';
+    } else {
+      if (hour < 12) return '¡Buenos días!';
+      if (hour < 20) return '¡Buenas tardes!';
+      return '¡Buenas noches!';
+    }
   };
 
   // -----------------------------------------------------
@@ -1249,30 +1465,30 @@ export default function App() {
         <View style={[styles.statCard, { backgroundColor: theme.card, borderColor: theme.border }]}>
           <Text style={styles.statIcon}>👥</Text>
           <Text style={[styles.statValue, { color: theme.text }]}>{clients.length}</Text>
-          <Text style={[styles.statLabel, { color: theme.textSecondary }]}>Clientes</Text>
+          <Text style={[styles.statLabel, { color: theme.textSecondary }]}>{t.clientes}</Text>
         </View>
         <View style={[styles.statCard, { backgroundColor: theme.card, borderColor: theme.border }]}>
           <Text style={styles.statIcon}>📋</Text>
           <Text style={[styles.statValue, { color: theme.text }]}>{routineTemplates.length}</Text>
-          <Text style={[styles.statLabel, { color: theme.textSecondary }]}>Plantillas</Text>
+          <Text style={[styles.statLabel, { color: theme.textSecondary }]}>{t.plantillas}</Text>
         </View>
         <View style={[styles.statCard, { backgroundColor: theme.card, borderColor: theme.border }]}>
           <Text style={styles.statIcon}>⭐</Text>
           <Text style={[styles.statValue, { color: theme.text }]}>{clients.filter(c => c.servicio === 'premium').length}</Text>
-          <Text style={[styles.statLabel, { color: theme.textSecondary }]}>Premium</Text>
+          <Text style={[styles.statLabel, { color: theme.textSecondary }]}>{t.premiumLabel}</Text>
         </View>
       </View>
 
       <View style={[styles.dashboardMainCard, { backgroundColor: theme.card, borderColor: theme.border }]}>
-        <Text style={[styles.mainCardTitle, { color: theme.text }]}>Resumen de Actividad</Text>
+        <Text style={[styles.mainCardTitle, { color: theme.text }]}>{t.resumenActividad}</Text>
         <Text style={[styles.mainCardDesc, { color: theme.textSecondary }]}>
-          Bienvenido de nuevo a tu panel de control. Desde aquí puedes gestionar tus rutinas, dietas y el progreso de tus clientes de forma rápida y eficiente.
+          {t.resumenDesc}
         </Text>
         <TouchableOpacity
           style={[styles.mainCardBtn, { backgroundColor: isDarkMode ? theme.accent : '#0F172A' }]}
           onPress={() => setModalVisible(true)}
         >
-          <Text style={[styles.mainCardBtnText, isDarkMode && { color: '#000' }]}>+ Añadir Nuevo Cliente</Text>
+          <Text style={[styles.mainCardBtnText, isDarkMode && { color: '#000' }]}>{t.anadirNuevoClienteBtn}</Text>
         </TouchableOpacity>
       </View>
 
@@ -1290,12 +1506,12 @@ export default function App() {
   const PendingSubmissionsView = () => (
     <View style={[styles.configContainer, { backgroundColor: theme.card, borderColor: theme.border, flex: 1 }]}>
       <View style={[styles.configHeader, { backgroundColor: theme.card, borderBottomColor: theme.border, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }]}>
-        <Text style={[styles.configTitle, { color: theme.text }]}>Solicitudes de Registro Recibidas</Text>
+        <Text style={[styles.configTitle, { color: theme.text }]}>{t.solicitudesRecibidas}</Text>
         <TouchableOpacity
           style={[styles.exportBtn, { backgroundColor: theme.accent }]}
           onPress={fetchPendingClients}
         >
-          <Text style={[styles.exportBtnText, isDarkMode && { color: '#000' }]}>Actualizar</Text>
+          <Text style={[styles.exportBtnText, isDarkMode && { color: '#000' }]}>{t.actualizar}</Text>
         </TouchableOpacity>
       </View>
 
@@ -1304,9 +1520,9 @@ export default function App() {
       ) : pendingClients.length === 0 ? (
         <View style={[styles.emptyContainer, { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 40 }]}>
           <Text style={{ fontSize: 40, marginBottom: 10 }}>📩</Text>
-          <Text style={[styles.emptyListTitle, { color: theme.text }]}>No hay solicitudes</Text>
+          <Text style={[styles.emptyListTitle, { color: theme.text }]}>{t.noSolicitudes}</Text>
           <Text style={[styles.emptyListText, { color: theme.textSecondary, textAlign: 'center', marginTop: 8 }]}>
-            Comparte tu enlace de registro con tus alumnos para ver sus datos aquí.
+            {t.solicitudesDesc}
           </Text>
         </View>
       ) : (
@@ -1334,7 +1550,7 @@ export default function App() {
                         {item.name} {item.apellidos}
                       </Text>
                       <Text style={{ fontSize: 12, color: theme.textSecondary }} numberOfLines={1}>
-                        {item.servicio === 'premium' ? 'Premium ⭐' : 'Normal'} • {item.edad} años
+                        {item.servicio === 'premium' ? t.premium : t.normal} • {item.edad} {t.anos}
                       </Text>
                     </View>
                   </View>
@@ -1351,57 +1567,57 @@ export default function App() {
                   {selectedPending.name} {selectedPending.apellidos}
                 </Text>
                 <Text style={{ fontSize: 13, color: theme.textSecondary, marginBottom: 20 }}>
-                  Enviado el: {new Date(selectedPending.createdAt).toLocaleDateString('es-ES')} a las {new Date(selectedPending.createdAt).toLocaleTimeString('es-ES', {hour: '2-digit', minute:'2-digit'})}
+                  {t.enviadoEl} {new Date(selectedPending.createdAt).toLocaleDateString(language === 'es' ? 'es-ES' : 'en-US')} {language === 'es' ? 'a las' : 'at'} {new Date(selectedPending.createdAt).toLocaleTimeString(language === 'es' ? 'es-ES' : 'en-US', {hour: '2-digit', minute:'2-digit'})}
                 </Text>
 
                 <View style={{ gap: 15 }}>
                   <View style={{ flexDirection: 'row', gap: 15 }}>
                     <View style={{ flex: 1, backgroundColor: theme.bg, padding: 12, borderRadius: 10 }}>
-                      <Text style={{ fontSize: 11, color: theme.textSecondary, fontWeight: 'bold' }}>EDAD</Text>
-                      <Text style={{ fontSize: 16, fontWeight: 'bold', color: theme.text, marginTop: 4 }}>{selectedPending.edad} años</Text>
+                      <Text style={{ fontSize: 11, color: theme.textSecondary, fontWeight: 'bold' }}>{t.edad}</Text>
+                      <Text style={{ fontSize: 16, fontWeight: 'bold', color: theme.text, marginTop: 4 }}>{selectedPending.edad} {t.anos}</Text>
                     </View>
                     <View style={{ flex: 1, backgroundColor: theme.bg, padding: 12, borderRadius: 10 }}>
-                      <Text style={{ fontSize: 11, color: theme.textSecondary, fontWeight: 'bold' }}>GÉNERO</Text>
-                      <Text style={{ fontSize: 16, fontWeight: 'bold', color: theme.text, marginTop: 4 }}>{selectedPending.genero || 'No indicado'}</Text>
+                      <Text style={{ fontSize: 11, color: theme.textSecondary, fontWeight: 'bold' }}>{t.genero}</Text>
+                      <Text style={{ fontSize: 16, fontWeight: 'bold', color: theme.text, marginTop: 4 }}>{selectedPending.genero || t.noIndicado}</Text>
                     </View>
                   </View>
 
                   <View style={{ flexDirection: 'row', gap: 15 }}>
                     <View style={{ flex: 1, backgroundColor: theme.bg, padding: 12, borderRadius: 10 }}>
-                      <Text style={{ fontSize: 11, color: theme.textSecondary, fontWeight: 'bold' }}>PESO</Text>
-                      <Text style={{ fontSize: 16, fontWeight: 'bold', color: theme.text, marginTop: 4 }}>{selectedPending.peso ? `${selectedPending.peso} kg` : 'No indicado'}</Text>
+                      <Text style={{ fontSize: 11, color: theme.textSecondary, fontWeight: 'bold' }}>{t.peso}</Text>
+                      <Text style={{ fontSize: 16, fontWeight: 'bold', color: theme.text, marginTop: 4 }}>{selectedPending.peso ? `${selectedPending.peso} kg` : t.noIndicado}</Text>
                     </View>
                     <View style={{ flex: 1, backgroundColor: theme.bg, padding: 12, borderRadius: 10 }}>
-                      <Text style={{ fontSize: 11, color: theme.textSecondary, fontWeight: 'bold' }}>ALTURA</Text>
-                      <Text style={{ fontSize: 16, fontWeight: 'bold', color: theme.text, marginTop: 4 }}>{selectedPending.altura ? `${selectedPending.altura} cm` : 'No indicado'}</Text>
+                      <Text style={{ fontSize: 11, color: theme.textSecondary, fontWeight: 'bold' }}>{t.altura}</Text>
+                      <Text style={{ fontSize: 16, fontWeight: 'bold', color: theme.text, marginTop: 4 }}>{selectedPending.altura ? `${selectedPending.altura} cm` : t.noIndicado}</Text>
                     </View>
                   </View>
 
                   <View style={{ backgroundColor: theme.bg, padding: 12, borderRadius: 10 }}>
-                    <Text style={{ fontSize: 11, color: theme.textSecondary, fontWeight: 'bold', marginBottom: 4 }}>TIPO DE SERVICIO SOLICITADO</Text>
+                    <Text style={{ fontSize: 11, color: theme.textSecondary, fontWeight: 'bold', marginBottom: 4 }}>{t.tipoServicioSolicitado}</Text>
                     <Text style={{ fontSize: 15, fontWeight: 'bold', color: selectedPending.servicio === 'premium' ? '#F59E0B' : theme.accent }}>
-                      {selectedPending.servicio === 'premium' ? 'Premium ⭐' : 'Normal'}
+                      {selectedPending.servicio === 'premium' ? t.premium : t.normal}
                     </Text>
                   </View>
 
                   <View style={{ backgroundColor: theme.bg, padding: 12, borderRadius: 10 }}>
-                    <Text style={{ fontSize: 11, color: theme.textSecondary, fontWeight: 'bold', marginBottom: 4 }}>MOLESTIAS MUSCULARES</Text>
-                    <Text style={{ fontSize: 14, color: theme.text, lineHeight: 20 }}>{selectedPending.molestiaMuscular || 'Ninguna indicada.'}</Text>
+                    <Text style={{ fontSize: 11, color: theme.textSecondary, fontWeight: 'bold', marginBottom: 4 }}>{t.molestias}</Text>
+                    <Text style={{ fontSize: 14, color: theme.text, lineHeight: 20 }}>{selectedPending.molestiaMuscular || t.ningunaIndicada}</Text>
                   </View>
 
                   <View style={{ backgroundColor: theme.bg, padding: 12, borderRadius: 10 }}>
-                    <Text style={{ fontSize: 11, color: theme.textSecondary, fontWeight: 'bold', marginBottom: 4 }}>LESIONES MÉDICAS</Text>
-                    <Text style={{ fontSize: 14, color: theme.text, lineHeight: 20 }}>{selectedPending.lesion || 'Ninguna indicada.'}</Text>
+                    <Text style={{ fontSize: 11, color: theme.textSecondary, fontWeight: 'bold', marginBottom: 4 }}>{t.lesiones}</Text>
+                    <Text style={{ fontSize: 14, color: theme.text, lineHeight: 20 }}>{selectedPending.lesion || t.ningunaIndicada}</Text>
                   </View>
 
                   <View style={{ backgroundColor: theme.bg, padding: 12, borderRadius: 10 }}>
-                    <Text style={{ fontSize: 11, color: theme.textSecondary, fontWeight: 'bold', marginBottom: 4 }}>ALERGIAS O INTOLERANCIAS ALIMENTARIAS</Text>
-                    <Text style={{ fontSize: 14, color: theme.text, lineHeight: 20 }}>{selectedPending.alergiaComida || 'Ninguna indicada.'}</Text>
+                    <Text style={{ fontSize: 11, color: theme.textSecondary, fontWeight: 'bold', marginBottom: 4 }}>{t.alergias}</Text>
+                    <Text style={{ fontSize: 14, color: theme.text, lineHeight: 20 }}>{selectedPending.alergiaComida || t.ningunaIndicada}</Text>
                   </View>
 
                   <View style={{ backgroundColor: theme.bg, padding: 12, borderRadius: 10 }}>
-                    <Text style={{ fontSize: 11, color: theme.textSecondary, fontWeight: 'bold', marginBottom: 4 }}>OTROS DETALLES / METAS</Text>
-                    <Text style={{ fontSize: 14, color: theme.text, lineHeight: 20 }}>{selectedPending.otros || 'Ninguno indicado.'}</Text>
+                    <Text style={{ fontSize: 11, color: theme.textSecondary, fontWeight: 'bold', marginBottom: 4 }}>{t.notasOtros}</Text>
+                    <Text style={{ fontSize: 14, color: theme.text, lineHeight: 20 }}>{selectedPending.otros || t.ningunoIndicado}</Text>
                   </View>
                 </View>
 
@@ -1411,23 +1627,23 @@ export default function App() {
                     style={{ flex: 1, backgroundColor: '#10B981', padding: 14, borderRadius: 10, alignItems: 'center', justifyContent: 'center', elevation: 2 }}
                     onPress={() => handleImportPendingClient(selectedPending)}
                   >
-                    <Text style={{ color: '#FFF', fontWeight: 'bold', fontSize: 15 }}>Importar Cliente</Text>
+                    <Text style={{ color: '#FFF', fontWeight: 'bold', fontSize: 15 }}>{t.importarCliente}</Text>
                   </TouchableOpacity>
 
                   <TouchableOpacity
                     style={{ backgroundColor: '#EF4444', padding: 14, borderRadius: 10, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 20, elevation: 2 }}
                     onPress={() => {
                       Alert.alert(
-                        'Rechazar Solicitud',
-                        '¿Estás seguro de que quieres eliminar esta solicitud?',
+                        t.rechazarSolicitudTitulo,
+                        t.eliminarSolicitudPregunta,
                         [
-                          { text: 'Cancelar', style: 'cancel' },
-                          { text: 'Eliminar', style: 'destructive', onPress: () => handleDeletePendingClient(selectedPending._id) }
+                          { text: t.cancelar, style: 'cancel' },
+                          { text: t.rechazar, style: 'destructive', onPress: () => handleDeletePendingClient(selectedPending._id) }
                         ]
                       );
                     }}
                   >
-                    <Text style={{ color: '#FFF', fontWeight: 'bold', fontSize: 15 }}>Rechazar</Text>
+                    <Text style={{ color: '#FFF', fontWeight: 'bold', fontSize: 15 }}>{t.rechazar}</Text>
                   </TouchableOpacity>
                 </View>
               </ScrollView>
@@ -1435,7 +1651,7 @@ export default function App() {
               <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
                 <Text style={{ fontSize: 50, marginBottom: 15 }}>👈</Text>
                 <Text style={{ fontSize: 15, color: theme.textSecondary, textAlign: 'center', maxWidth: 300, lineHeight: 22 }}>
-                  Selecciona una solicitud de la lista lateral para ver su cuestionario de salud e importarlo.
+                  {t.solicitudesListaVacia}
                 </Text>
               </View>
             )}
@@ -1498,7 +1714,7 @@ export default function App() {
               <Text style={[styles.searchIcon, { color: theme.textSecondary }]}>🔍</Text>
               <TextInput
                 style={[styles.searchInput, { color: theme.text }]}
-                placeholder="Buscar clientes..."
+                placeholder={t.buscarClientes}
                 placeholderTextColor={theme.placeholder}
                 value={searchQuery}
                 onChangeText={setSearchQuery}
@@ -1510,7 +1726,7 @@ export default function App() {
               style={[styles.createButtonTop, { backgroundColor: theme.accent }]}
               onPress={() => setModalVisible(true)}
             >
-              <Text style={[styles.createButtonTextTop, isDarkMode && { color: '#000' }]}>+ Nuevo</Text>
+              <Text style={[styles.createButtonTextTop, isDarkMode && { color: '#000' }]}>{t.nuevo}</Text>
             </TouchableOpacity>
           </View>
 
@@ -1520,8 +1736,8 @@ export default function App() {
               <ActivityIndicator size="large" color={theme.accent} style={{ marginTop: 40 }} />
             ) : filteredClients.length === 0 ? (
               <View style={styles.emptyContainer}>
-                <Text style={[styles.emptyListTitle, { color: theme.text }]}>Sin resultados</Text>
-                <Text style={[styles.emptyListText, { color: theme.textSecondary }]}>No se encontraron clientes.</Text>
+                <Text style={[styles.emptyListTitle, { color: theme.text }]}>{t.sinResultados}</Text>
+                <Text style={[styles.emptyListText, { color: theme.textSecondary }]}>{t.noClientes}</Text>
               </View>
             ) : (
               <FlatList
@@ -1546,7 +1762,7 @@ export default function App() {
               }}
             >
               <Text style={[styles.sideMenuIcon, !showConfig && !pendingModalVisible && { opacity: 1 }, isDarkMode && { opacity: 0.8 }]}>🏠</Text>
-              <Text style={[styles.sideMenuText, { color: !showConfig && !pendingModalVisible ? theme.accent : theme.textSecondary }]}>Inicio</Text>
+              <Text style={[styles.sideMenuText, { color: !showConfig && !pendingModalVisible ? theme.accent : theme.textSecondary }]}>{t.inicio}</Text>
             </TouchableOpacity>
 
             <TouchableOpacity
@@ -1557,7 +1773,7 @@ export default function App() {
               }}
             >
               <Text style={[styles.sideMenuIcon, pendingModalVisible && { opacity: 1 }, isDarkMode && { opacity: 0.8 }]}>📩</Text>
-              <Text style={[styles.sideMenuText, { color: pendingModalVisible ? theme.accent : theme.textSecondary }]}>Solicitudes</Text>
+              <Text style={[styles.sideMenuText, { color: pendingModalVisible ? theme.accent : theme.textSecondary }]}>{t.solicitudes}</Text>
               {pendingClients.length > 0 && (
                 <View style={styles.pendingBadge}>
                   <Text style={styles.pendingBadgeText}>{pendingClients.length}</Text>
@@ -1572,8 +1788,10 @@ export default function App() {
                 setPendingModalVisible(false);
               }}
             >
-              <Text style={[styles.sideMenuIcon, showConfig && { opacity: 1 }, isDarkMode && { opacity: 0.8 }]}>⚙️</Text>
-              <Text style={[styles.sideMenuText, { color: showConfig ? theme.accent : theme.textSecondary }]}>Configuración</Text>
+              <Text style={[styles.sideMenuIcon, { fontSize: 18, marginRight: 10, opacity: 1 }]}>
+                {language === 'es' ? '🇪🇸' : '🇬🇧'}
+              </Text>
+              <Text style={[styles.sideMenuText, { color: showConfig ? theme.accent : theme.textSecondary }]}>{t.configuracion}</Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -1601,21 +1819,22 @@ export default function App() {
 
                 <ScrollView contentContainerStyle={styles.scrollArea}>
                   {/* Nueva Caja: Pagos y Cuota (Agrandada y alineación horizontal) */}
+                  {/* Nueva Caja: Pagos y Cuota (Agrandada y alineación horizontal) */}
                   <View style={[styles.cardContainer, styles.paymentCardSmall, { backgroundColor: theme.card, borderColor: theme.border }]}>
                     <View style={[styles.cardHeaderSmall, { backgroundColor: theme.card, borderBottomColor: theme.border }]}>
-                      <Text style={[styles.cardHeaderTextSmall, { color: theme.textSecondary }]}>PAGOS Y CUOTA</Text>
+                      <Text style={[styles.cardHeaderTextSmall, { color: theme.textSecondary }]}>{t.pagosYCuota}</Text>
                     </View>
                     <View style={styles.cardBodySmall}>
                       <View style={styles.paymentInfoContainer}>
                         <View style={styles.paymentRow}>
-                          <Text style={[styles.paymentLabelBold, { color: theme.text }]}>Día de pago:</Text>
+                          <Text style={[styles.paymentLabelBold, { color: theme.text }]}>{t.diaPago}</Text>
                           <Text style={[styles.paymentValueBlack, { color: theme.accent }]}>
-                            {selectedClient?.diaPago ? selectedClient.diaPago : 'Pendiente'}
+                            {selectedClient?.diaPago ? selectedClient.diaPago : t.pendiente}
                           </Text>
                         </View>
 
                         <View style={styles.paymentRow}>
-                          <Text style={[styles.paymentLabelBold, { color: theme.text }]}>Cuota:</Text>
+                          <Text style={[styles.paymentLabelBold, { color: theme.text }]}>{t.cuota}:</Text>
                           <View style={[
                             styles.quotaBadge,
                             { backgroundColor: theme.sidebar, borderColor: theme.border },
@@ -1626,7 +1845,7 @@ export default function App() {
                               { color: theme.text },
                               selectedClient?.servicio === 'premium' ? styles.quotaBadgeTextPremium : styles.quotaBadgeTextNormal
                             ]}>
-                              {selectedClient?.servicio === 'premium' ? 'PREMIUM ⭐' : 'NORMAL'}
+                              {selectedClient?.servicio === 'premium' ? t.premium.toUpperCase() : t.normal.toUpperCase()}
                             </Text>
                           </View>
                         </View>
@@ -1636,7 +1855,7 @@ export default function App() {
                         style={[styles.modifyPaymentBtnSmall, { backgroundColor: theme.accent }]}
                         onPress={openPaymentModal}
                       >
-                        <Text style={[styles.modifyPaymentBtnTextSmall, isDarkMode && { color: '#000' }]}>Modificar Pago</Text>
+                        <Text style={[styles.modifyPaymentBtnTextSmall, isDarkMode && { color: '#000' }]}>{t.modificarPago}</Text>
                       </TouchableOpacity>
                     </View>
                   </View>
@@ -1644,47 +1863,47 @@ export default function App() {
                   {/* NUEVA TARJETA: DATOS FÍSICOS Y DE SALUD */}
                   <View style={[styles.cardContainer, { backgroundColor: theme.card, borderColor: theme.border, marginBottom: 25, padding: 15, borderRadius: 12, borderWidth: 1 }]}>
                     <View style={{ borderBottomWidth: 1, borderBottomColor: theme.border, paddingBottom: 8, marginBottom: 12 }}>
-                      <Text style={{ fontSize: 13, fontWeight: 'bold', color: theme.textSecondary, letterSpacing: 0.5 }}>DATOS FÍSICOS Y DE SALUD</Text>
+                      <Text style={{ fontSize: 13, fontWeight: 'bold', color: theme.textSecondary, letterSpacing: 0.5 }}>{t.datosFisicos}</Text>
                     </View>
                     
                     <View style={{ flexDirection: 'row', gap: 15, marginBottom: 12 }}>
                       <View style={{ flex: 1, backgroundColor: theme.bg, padding: 10, borderRadius: 8 }}>
-                        <Text style={{ fontSize: 10, color: theme.textSecondary, fontWeight: 'bold' }}>EDAD</Text>
-                        <Text style={{ fontSize: 14, fontWeight: 'bold', color: theme.text, marginTop: 2 }}>{selectedClient?.edad || '-'} años</Text>
+                        <Text style={{ fontSize: 10, color: theme.textSecondary, fontWeight: 'bold' }}>{t.edad}</Text>
+                        <Text style={{ fontSize: 14, fontWeight: 'bold', color: theme.text, marginTop: 2 }}>{selectedClient?.edad || '-'} {t.anos}</Text>
                       </View>
                       <View style={{ flex: 1, backgroundColor: theme.bg, padding: 10, borderRadius: 8 }}>
-                        <Text style={{ fontSize: 10, color: theme.textSecondary, fontWeight: 'bold' }}>GÉNERO</Text>
-                        <Text style={{ fontSize: 14, fontWeight: 'bold', color: theme.text, marginTop: 2 }}>{selectedClient?.genero || 'No indicado'}</Text>
+                        <Text style={{ fontSize: 10, color: theme.textSecondary, fontWeight: 'bold' }}>{t.genero}</Text>
+                        <Text style={{ fontSize: 14, fontWeight: 'bold', color: theme.text, marginTop: 2 }}>{selectedClient?.genero || t.noIndicado}</Text>
                       </View>
                       <View style={{ flex: 1, backgroundColor: theme.bg, padding: 10, borderRadius: 8 }}>
-                        <Text style={{ fontSize: 10, color: theme.textSecondary, fontWeight: 'bold' }}>PESO</Text>
-                        <Text style={{ fontSize: 14, fontWeight: 'bold', color: theme.text, marginTop: 2 }}>{selectedClient?.peso ? `${selectedClient.peso} kg` : 'No indicado'}</Text>
+                        <Text style={{ fontSize: 10, color: theme.textSecondary, fontWeight: 'bold' }}>{t.peso}</Text>
+                        <Text style={{ fontSize: 14, fontWeight: 'bold', color: theme.text, marginTop: 2 }}>{selectedClient?.peso ? `${selectedClient.peso} kg` : t.noIndicado}</Text>
                       </View>
                       <View style={{ flex: 1, backgroundColor: theme.bg, padding: 10, borderRadius: 8 }}>
-                        <Text style={{ fontSize: 10, color: theme.textSecondary, fontWeight: 'bold' }}>ALTURA</Text>
-                        <Text style={{ fontSize: 14, fontWeight: 'bold', color: theme.text, marginTop: 2 }}>{selectedClient?.altura ? `${selectedClient.altura} cm` : 'No indicado'}</Text>
+                        <Text style={{ fontSize: 10, color: theme.textSecondary, fontWeight: 'bold' }}>{t.altura}</Text>
+                        <Text style={{ fontSize: 14, fontWeight: 'bold', color: theme.text, marginTop: 2 }}>{selectedClient?.altura ? `${selectedClient.altura} cm` : t.noIndicado}</Text>
                       </View>
                     </View>
 
                     <View style={{ gap: 8 }}>
                       <View style={{ backgroundColor: theme.bg, padding: 10, borderRadius: 8 }}>
-                        <Text style={{ fontSize: 10, color: theme.textSecondary, fontWeight: 'bold', marginBottom: 2 }}>MOLESTIAS MUSCULARES</Text>
-                        <Text style={{ fontSize: 13, color: theme.text }}>{selectedClient?.molestiaMuscular || 'Ninguna indicada.'}</Text>
+                        <Text style={{ fontSize: 10, color: theme.textSecondary, fontWeight: 'bold', marginBottom: 2 }}>{t.molestias}</Text>
+                        <Text style={{ fontSize: 13, color: theme.text }}>{selectedClient?.molestiaMuscular || t.ningunaIndicada}</Text>
                       </View>
 
                       <View style={{ backgroundColor: theme.bg, padding: 10, borderRadius: 8 }}>
-                        <Text style={{ fontSize: 10, color: theme.textSecondary, fontWeight: 'bold', marginBottom: 2 }}>LESIONES</Text>
-                        <Text style={{ fontSize: 13, color: theme.text }}>{selectedClient?.lesion || 'Ninguna indicada.'}</Text>
+                        <Text style={{ fontSize: 10, color: theme.textSecondary, fontWeight: 'bold', marginBottom: 2 }}>{t.lesiones}</Text>
+                        <Text style={{ fontSize: 13, color: theme.text }}>{selectedClient?.lesion || t.ningunaIndicada}</Text>
                       </View>
 
                       <View style={{ backgroundColor: theme.bg, padding: 10, borderRadius: 8 }}>
-                        <Text style={{ fontSize: 10, color: theme.textSecondary, fontWeight: 'bold', marginBottom: 2 }}>ALERGIAS O INTOLERANCIAS</Text>
-                        <Text style={{ fontSize: 13, color: theme.text }}>{selectedClient?.alergiaComida || 'Ninguna indicada.'}</Text>
+                        <Text style={{ fontSize: 10, color: theme.textSecondary, fontWeight: 'bold', marginBottom: 2 }}>{t.alergias}</Text>
+                        <Text style={{ fontSize: 13, color: theme.text }}>{selectedClient?.alergiaComida || t.ningunaIndicada}</Text>
                       </View>
 
                       {selectedClient?.otros ? (
                         <View style={{ backgroundColor: theme.bg, padding: 10, borderRadius: 8 }}>
-                          <Text style={{ fontSize: 10, color: theme.textSecondary, fontWeight: 'bold', marginBottom: 2 }}>NOTAS / OTROS</Text>
+                          <Text style={{ fontSize: 10, color: theme.textSecondary, fontWeight: 'bold', marginBottom: 2 }}>{t.notasOtros}</Text>
                           <Text style={{ fontSize: 13, color: theme.text }}>{selectedClient.otros}</Text>
                         </View>
                       ) : null}
@@ -1694,18 +1913,18 @@ export default function App() {
                       style={[styles.modifyPaymentBtnSmall, { backgroundColor: theme.accent, marginTop: 15 }]}
                       onPress={openPhysicalModal}
                     >
-                      <Text style={[styles.modifyPaymentBtnTextSmall, isDarkMode && { color: '#000' }]}>Modificar Datos</Text>
+                      <Text style={[styles.modifyPaymentBtnTextSmall, isDarkMode && { color: '#000' }]}>{t.modificarDatos}</Text>
                     </TouchableOpacity>
                   </View>
 
                   {/* RUTINA DE ENTRENAMIENTO (Lista dinámica) */}
                   <View style={[styles.cardContainer, styles.trainingCard, { backgroundColor: isDarkMode ? '#0A1128' : '#E0F2FE', borderColor: isDarkMode ? '#1E40AF' : '#1E3A8A' }, { marginBottom: 25 }]}>
                     <View style={[styles.trainingCardHeader, isDarkMode && { backgroundColor: '#1E3A8A', borderBottomColor: '#000' }]}>
-                      <Text style={styles.trainingCardHeaderText}>RUTINA DE ENTRENAMIENTO</Text>
+                      <Text style={styles.trainingCardHeaderText}>{t.rutinaEntrenamiento}</Text>
                     </View>
                     <View style={styles.cardBody}>
                       {parseRoutine(selectedClient.zona1Texto).length === 0 ? (
-                        <Text style={[styles.cardBodyText, { color: theme.textSecondary }]}>No se ha asignado ninguna rutina todavía.</Text>
+                        <Text style={[styles.cardBodyText, { color: theme.textSecondary }]}>{t.sinRutina}</Text>
                       ) : (
                         <FlatList
                           data={parseRoutine(selectedClient.zona1Texto)}
@@ -1717,7 +1936,10 @@ export default function App() {
                                 {item.ejercicio}
                               </Text>
                               <Text style={[styles.routineDisplayTextSub, { color: theme.textSecondary }]}>
-                                {`${item.series} series | ${item.reps} reps | ${item.descanso} descanso`}
+                                {language === 'es' 
+                                  ? `${item.series} series | ${item.reps} reps | ${item.descanso} descanso`
+                                  : `${item.series} sets | ${item.reps} reps | ${item.descanso} rest`
+                                }
                               </Text>
                             </View>
                           )}
@@ -1727,7 +1949,7 @@ export default function App() {
                         style={[styles.modifyTrainingBtn, isDarkMode && { backgroundColor: '#1E40AF' }]}
                         onPress={() => openTrainingManager(false)}
                       >
-                        <Text style={styles.modifyTrainingBtnText}>Gestionar Rutina</Text>
+                        <Text style={styles.modifyTrainingBtnText}>{t.gestionarRutina}</Text>
                       </TouchableOpacity>
                     </View>
                   </View>
@@ -1735,11 +1957,11 @@ export default function App() {
                   {/* ESTRATEGIA NUTRICIONAL (Lista dinámica) --- similar a rutina */}
                   <View style={[styles.cardContainer, styles.dietCard, { backgroundColor: isDarkMode ? '#061A14' : '#ECFDF5', borderColor: isDarkMode ? '#059669' : '#059669' }]}>
                     <View style={[styles.dietCardHeader, isDarkMode && { backgroundColor: '#065F46', borderBottomColor: '#000' }]}>
-                      <Text style={styles.dietCardHeaderText}>ESTRATEGIA NUTRICIONAL</Text>
+                      <Text style={styles.dietCardHeaderText}>{t.estrategiaNutricional}</Text>
                     </View>
                     <View style={styles.cardBody}>
                       {parseDiet(selectedClient.zona2Texto).length === 0 ? (
-                        <Text style={[styles.cardBodyText, { color: theme.textSecondary }]}>No se ha asignado ninguna dieta todavía.</Text>
+                        <Text style={[styles.cardBodyText, { color: theme.textSecondary }]}>{t.sinDieta}</Text>
                       ) : (
                         <FlatList
                           data={parseDiet(selectedClient.zona2Texto)}
@@ -1767,7 +1989,7 @@ export default function App() {
                         style={styles.modifyDietBtn}
                         onPress={() => openDietManager(false)}
                       >
-                        <Text style={styles.modifyDietBtnText}>Modificar Dieta</Text>
+                        <Text style={styles.modifyDietBtnText}>{t.modificarDieta}</Text>
                       </TouchableOpacity>
                     </View>
                   </View>
@@ -1781,7 +2003,7 @@ export default function App() {
                       <View style={styles.templateIconWrapper}>
                         <Text style={styles.templateIconEmoji}>📋</Text>
                       </View>
-                      <Text style={styles.templateActionText}>Plantilla Base</Text>
+                      <Text style={styles.templateActionText}>{t.plantillaBase}</Text>
                     </TouchableOpacity>
 
                     <TouchableOpacity
@@ -1791,7 +2013,7 @@ export default function App() {
                       <View style={styles.templateIconWrapper}>
                         <Text style={styles.templateIconEmoji}>➕</Text>
                       </View>
-                      <Text style={[styles.templateActionText, { color: '#1E293B' }]}>Crear nueva Plantilla</Text>
+                      <Text style={[styles.templateActionText, { color: '#1E293B' }]}>{t.crearNuevaPlantilla}</Text>
                     </TouchableOpacity>
                   </View>
 
@@ -1800,7 +2022,7 @@ export default function App() {
                     style={styles.deleteClientBtn}
                     onPress={() => setDeleteModalVisible(true)}
                   >
-                    <Text style={styles.deleteClientBtnText}>Borrar Cliente</Text>
+                    <Text style={styles.deleteClientBtnText}>{t.borrarCliente}</Text>
                   </TouchableOpacity>
                 </ScrollView>
               </>
@@ -1809,13 +2031,13 @@ export default function App() {
             /* CONFIGURATION VIEW (Rediseño Premium) */
             <View style={[styles.configContainer, { backgroundColor: theme.card, borderColor: theme.border }]}>
               <View style={[styles.configHeader, { backgroundColor: theme.card, borderBottomColor: theme.border }]}>
-                <Text style={[styles.configTitle, { color: theme.text }]}>Configuración</Text>
+                <Text style={[styles.configTitle, { color: theme.text }]}>{t.configuracion}</Text>
               </View>
 
               <ScrollView style={styles.configScroll}>
                 {/* SECCIÓN PERFIL */}
                 <View style={[styles.configSection, { backgroundColor: theme.bg, borderColor: theme.border }]}>
-                  <Text style={[styles.sectionTitle, { color: theme.textSecondary }]}>PERFIL DEL ENTRENADOR</Text>
+                  <Text style={[styles.sectionTitle, { color: theme.textSecondary }]}>{t.perfilEntrenador}</Text>
                   <View style={styles.profileCardNew}>
                     <View style={[styles.profileAvatarLarge, { backgroundColor: isDarkMode ? '#1E293B' : '#E0E7FF' }]}>
                       <Text style={[styles.profileAvatarTextLarge, { color: theme.accent }]}>
@@ -1823,10 +2045,10 @@ export default function App() {
                       </Text>
                     </View>
                     <View style={styles.profileInfoNew}>
-                      <Text style={[styles.profileNameNew, { color: theme.text }]}>{currentUser?.name || 'Usuario'}</Text>
+                      <Text style={[styles.profileNameNew, { color: theme.text }]}>{currentUser?.name || 'Coach'}</Text>
                       <Text style={[styles.profileEmailNew, { color: theme.textSecondary }]}>{currentUser?.email || 'email@ejemplo.com'}</Text>
                       <View style={[styles.sessionBadge, isDarkMode && { backgroundColor: '#064E3B' }]}>
-                        <Text style={[styles.sessionBadgeText, isDarkMode && { color: '#10B981' }]}>Sesión Activa</Text>
+                        <Text style={[styles.sessionBadgeText, isDarkMode && { color: '#10B981' }]}>{t.sesionActiva}</Text>
                       </View>
                     </View>
                   </View>
@@ -1834,14 +2056,14 @@ export default function App() {
 
                 {/* SECCIÓN REGISTRO DE ALUMNOS */}
                 <View style={[styles.configSection, { backgroundColor: theme.bg, borderColor: theme.border }]}>
-                  <Text style={[styles.sectionTitle, { color: theme.textSecondary }]}>REGISTRO DE ALUMNOS</Text>
+                  <Text style={[styles.sectionTitle, { color: theme.textSecondary }]}>{t.registroAlumnos}</Text>
                   <Text style={{ fontSize: 13, color: theme.textSecondary, marginBottom: 12, lineHeight: 18 }}>
-                    Comparte este enlace con tus alumnos para que rellenen su información física y de salud de forma remota. Las solicitudes enviadas aparecerán en la pestaña "Solicitudes".
+                    {t.registroAlumnosDesc}
                   </Text>
                   <View style={{ flexDirection: 'row', gap: 10, alignItems: 'center' }}>
                     <TextInput
                       style={[styles.modalInput, { flex: 1, marginBottom: 0, backgroundColor: theme.card, borderColor: theme.inputBorder, color: theme.text, fontSize: 12 }]}
-                      value={`http://localhost:3000/public/form.html?coachId=${currentUser?.userId}`}
+                      value={`https://coachmgr.onrender.com/public/form.html?coachId=${currentUser?.userId}`}
                       editable={false}
                       selectTextOnFocus={true}
                       {...(Platform.OS === 'web' && { outlineStyle: 'none' })}
@@ -1850,21 +2072,21 @@ export default function App() {
                       style={{ backgroundColor: theme.accent, padding: 12, borderRadius: 10 }}
                       onPress={() => {
                         if (Platform.OS === 'web') {
-                          navigator.clipboard.writeText(`http://localhost:3000/public/form.html?coachId=${currentUser?.userId}`);
-                          Alert.alert('Éxito', 'Enlace copiado al portapapeles.');
+                          navigator.clipboard.writeText(`https://coachmgr.onrender.com/public/form.html?coachId=${currentUser?.userId}`);
+                          Alert.alert('Éxito', t.copiadoExito);
                         } else {
-                          Alert.alert('Enlace de Registro', `Comparte esta URL:\nhttp://localhost:3000/public/form.html?coachId=${currentUser?.userId}`);
+                          Alert.alert('Enlace de Registro', `Comparte esta URL:\nhttps://coachmgr.onrender.com/public/form.html?coachId=${currentUser?.userId}`);
                         }
                       }}
                     >
-                      <Text style={{ color: isDarkMode ? '#000' : '#FFF', fontWeight: 'bold' }}>Copiar</Text>
+                      <Text style={{ color: isDarkMode ? '#000' : '#FFF', fontWeight: 'bold' }}>{t.copiar}</Text>
                     </TouchableOpacity>
                   </View>
                 </View>
 
                 {/* SECCIÓN APARIENCIA */}
                 <View style={[styles.configSection, { backgroundColor: theme.bg, borderColor: theme.border }]}>
-                  <Text style={[styles.sectionTitle, { color: theme.textSecondary }]}>APARIENCIA</Text>
+                  <Text style={[styles.sectionTitle, { color: theme.textSecondary }]}>{t.apariencia}</Text>
                   <TouchableOpacity
                     style={styles.settingRow}
                     onPress={() => setIsDarkMode(!isDarkMode)}
@@ -1873,7 +2095,7 @@ export default function App() {
                       <View style={[styles.settingIconBox, { backgroundColor: isDarkMode ? '#1E293B' : '#475569' }]}>
                         <Text style={{ fontSize: 18 }}>🌙</Text>
                       </View>
-                      <Text style={[styles.settingLabel, { color: theme.text }]}>Modo Oscuro</Text>
+                      <Text style={[styles.settingLabel, { color: theme.text }]}>{t.modoOscuro}</Text>
                     </View>
                     <View style={[styles.customToggle, isDarkMode ? styles.customToggleActive : styles.customToggleInactive]}>
                       <View style={[styles.customToggleCircle, isDarkMode ? styles.customToggleCircleActive : styles.customToggleCircleInactive]} />
@@ -1881,18 +2103,47 @@ export default function App() {
                   </TouchableOpacity>
                 </View>
 
+                {/* SECCIÓN IDIOMA */}
+                <View style={[styles.configSection, { backgroundColor: theme.bg, borderColor: theme.border }]}>
+                  <Text style={[styles.sectionTitle, { color: theme.textSecondary }]}>{t.idiomaApp}</Text>
+                  <Text style={{ fontSize: 13, color: theme.textSecondary, marginBottom: 12 }}>
+                    {t.idiomaDesc}
+                  </Text>
+                  <View style={{ flexDirection: 'row', gap: 15 }}>
+                    <TouchableOpacity
+                      style={[
+                        { flex: 1, padding: 14, borderRadius: 10, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.card, borderColor: theme.border },
+                        language === 'es' && { borderColor: theme.accent, backgroundColor: theme.activeLink }
+                      ]}
+                      onPress={() => setLanguage('es')}
+                    >
+                      <Text style={[{ fontWeight: '600', color: theme.textSecondary }, language === 'es' && { color: theme.accent }]}>Español 🇪🇸</Text>
+                    </TouchableOpacity>
+
+                    <TouchableOpacity
+                      style={[
+                        { flex: 1, padding: 14, borderRadius: 10, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.card, borderColor: theme.border },
+                        language === 'en' && { borderColor: theme.accent, backgroundColor: theme.activeLink }
+                      ]}
+                      onPress={() => setLanguage('en')}
+                    >
+                      <Text style={[{ fontWeight: '600', color: theme.textSecondary }, language === 'en' && { color: theme.accent }]}>English 🇬🇧</Text>
+                    </TouchableOpacity>
+                  </View>
+                </View>
+
                 {/* SECCIÓN CUENTA */}
                 <View style={[styles.configSection, { backgroundColor: theme.bg, borderColor: theme.border }]}>
-                  <Text style={[styles.sectionTitle, { color: theme.textSecondary }]}>CUENTA Y SEGURIDAD</Text>
+                  <Text style={[styles.sectionTitle, { color: theme.textSecondary }]}>{t.cuentaSeguridad}</Text>
                   <TouchableOpacity
                     style={[styles.logoutBtnModern, isDarkMode && { backgroundColor: '#2D1F1F', borderColor: '#451A1A' }]}
                     onPress={handleLogout}
                   >
-                    <Text style={[styles.logoutBtnModernText, isDarkMode && { color: '#FB7185' }]}>Cerrar Sesión Segura</Text>
+                    <Text style={[styles.logoutBtnModernText, isDarkMode && { color: '#FB7185' }]}>{t.cerrarSesion}</Text>
                   </TouchableOpacity>
                 </View>
 
-                <Text style={styles.versionText}>Versión 1.0.4</Text>
+                <Text style={styles.versionText}>{language === 'es' ? 'Versión 1.0.4' : 'Version 1.0.4'}</Text>
               </ScrollView>
             </View>
           )}
@@ -1909,12 +2160,12 @@ export default function App() {
         <View style={[styles.modalOverlay, { backgroundColor: theme.modalBg }]}>
           <View style={[styles.modalView, { backgroundColor: theme.card, borderColor: theme.border, width: '90%', maxWidth: 500, maxHeight: '90%' }]}>
             <ScrollView showsVerticalScrollIndicator={true} persistentScrollbar={true} contentContainerStyle={{ paddingBottom: 20, paddingRight: 5 }}>
-              <Text style={[styles.modalTitle, { color: theme.text, marginBottom: 20 }]}>Modificar Datos Físicos y Médicos</Text>
+              <Text style={[styles.modalTitle, { color: theme.text, marginBottom: 20 }]}>{t.modificarDatosFisicosTitulo}</Text>
 
-              <Text style={[styles.inputLabel, { color: theme.textSecondary }]}>Edad</Text>
+              <Text style={[styles.inputLabel, { color: theme.textSecondary }]}>{t.edad}</Text>
               <TextInput
                 style={[styles.modalInput, { backgroundColor: theme.inputBg, borderColor: theme.inputBorder, color: theme.text }]}
-                placeholder="Ej. 28"
+                placeholder={t.placeholderEdad}
                 placeholderTextColor={theme.placeholder}
                 keyboardType="numeric"
                 value={editPhysicalData.edad}
@@ -1922,20 +2173,20 @@ export default function App() {
                 {...(Platform.OS === 'web' && { outlineStyle: 'none' })}
               />
 
-              <Text style={[styles.inputLabel, { color: theme.textSecondary }]}>Género</Text>
+              <Text style={[styles.inputLabel, { color: theme.textSecondary }]}>{t.genero}</Text>
               <TextInput
                 style={[styles.modalInput, { backgroundColor: theme.inputBg, borderColor: theme.inputBorder, color: theme.text }]}
-                placeholder="Ej. Masculino / Femenino"
+                placeholder={t.placeholderGenero}
                 placeholderTextColor={theme.placeholder}
                 value={editPhysicalData.genero}
                 onChangeText={(text) => setEditPhysicalData({ ...editPhysicalData, genero: text })}
                 {...(Platform.OS === 'web' && { outlineStyle: 'none' })}
               />
 
-              <Text style={[styles.inputLabel, { color: theme.textSecondary }]}>Peso (kg)</Text>
+              <Text style={[styles.inputLabel, { color: theme.textSecondary }]}>{t.peso} (kg)</Text>
               <TextInput
                 style={[styles.modalInput, { backgroundColor: theme.inputBg, borderColor: theme.inputBorder, color: theme.text }]}
-                placeholder="Ej. 75.5"
+                placeholder={t.placeholderPeso}
                 placeholderTextColor={theme.placeholder}
                 keyboardType="numeric"
                 value={editPhysicalData.peso}
@@ -1943,10 +2194,10 @@ export default function App() {
                 {...(Platform.OS === 'web' && { outlineStyle: 'none' })}
               />
 
-              <Text style={[styles.inputLabel, { color: theme.textSecondary }]}>Altura (cm)</Text>
+              <Text style={[styles.inputLabel, { color: theme.textSecondary }]}>{t.altura} (cm)</Text>
               <TextInput
                 style={[styles.modalInput, { backgroundColor: theme.inputBg, borderColor: theme.inputBorder, color: theme.text }]}
-                placeholder="Ej. 180"
+                placeholder={t.placeholderAltura}
                 placeholderTextColor={theme.placeholder}
                 keyboardType="numeric"
                 value={editPhysicalData.altura}
@@ -1954,10 +2205,10 @@ export default function App() {
                 {...(Platform.OS === 'web' && { outlineStyle: 'none' })}
               />
 
-              <Text style={[styles.inputLabel, { color: theme.textSecondary }]}>Molestias Musculares</Text>
+              <Text style={[styles.inputLabel, { color: theme.textSecondary }]}>{t.molestias}</Text>
               <TextInput
                 style={[styles.modalInput, { backgroundColor: theme.inputBg, borderColor: theme.inputBorder, color: theme.text, height: 70, paddingVertical: 8 }]}
-                placeholder="Ej. Dolor lumbar al agacharse"
+                placeholder={t.placeholderMolestias}
                 placeholderTextColor={theme.placeholder}
                 multiline={true}
                 numberOfLines={3}
@@ -1966,10 +2217,10 @@ export default function App() {
                 {...(Platform.OS === 'web' && { outlineStyle: 'none' })}
               />
 
-              <Text style={[styles.inputLabel, { color: theme.textSecondary }]}>Lesiones Médicas</Text>
+              <Text style={[styles.inputLabel, { color: theme.textSecondary }]}>{t.lesiones}</Text>
               <TextInput
                 style={[styles.modalInput, { backgroundColor: theme.inputBg, borderColor: theme.inputBorder, color: theme.text, height: 70, paddingVertical: 8 }]}
-                placeholder="Ej. Esguince de tobillo crónico"
+                placeholder={t.placeholderLesiones}
                 placeholderTextColor={theme.placeholder}
                 multiline={true}
                 numberOfLines={3}
@@ -1978,10 +2229,10 @@ export default function App() {
                 {...(Platform.OS === 'web' && { outlineStyle: 'none' })}
               />
 
-              <Text style={[styles.inputLabel, { color: theme.textSecondary }]}>Alergias o Intolerancias</Text>
+              <Text style={[styles.inputLabel, { color: theme.textSecondary }]}>{t.alergias}</Text>
               <TextInput
                 style={[styles.modalInput, { backgroundColor: theme.inputBg, borderColor: theme.inputBorder, color: theme.text, height: 70, paddingVertical: 8 }]}
-                placeholder="Ej. Intolerante a la lactosa"
+                placeholder={t.placeholderAlergias}
                 placeholderTextColor={theme.placeholder}
                 multiline={true}
                 numberOfLines={3}
@@ -1990,10 +2241,10 @@ export default function App() {
                 {...(Platform.OS === 'web' && { outlineStyle: 'none' })}
               />
 
-              <Text style={[styles.inputLabel, { color: theme.textSecondary }]}>Notas Adicionales</Text>
+              <Text style={[styles.inputLabel, { color: theme.textSecondary }]}>{t.notasOtros}</Text>
               <TextInput
                 style={[styles.modalInput, { backgroundColor: theme.inputBg, borderColor: theme.inputBorder, color: theme.text, height: 70, paddingVertical: 8 }]}
-                placeholder="Ej. Quiere ganar masa muscular"
+                placeholder={t.placeholderNotas}
                 placeholderTextColor={theme.placeholder}
                 multiline={true}
                 numberOfLines={3}
@@ -2007,14 +2258,14 @@ export default function App() {
                   style={[styles.cancelBtn, { backgroundColor: theme.bg }]}
                   onPress={() => setPhysicalModalVisible(false)}
                 >
-                  <Text style={[styles.cancelBtnText, { color: theme.textSecondary }]}>Cancelar</Text>
+                  <Text style={[styles.cancelBtnText, { color: theme.textSecondary }]}>{t.cancelar}</Text>
                 </TouchableOpacity>
 
                 <TouchableOpacity
                   style={[styles.saveBtn, { backgroundColor: theme.accent }]}
                   onPress={handleUpdatePhysical}
                 >
-                  <Text style={[styles.saveBtnText, isDarkMode && { color: '#000' }]}>Guardar</Text>
+                  <Text style={[styles.saveBtnText, isDarkMode && { color: '#000' }]}>{t.guardar}</Text>
                 </TouchableOpacity>
               </View>
             </ScrollView>
@@ -2031,32 +2282,32 @@ export default function App() {
       >
         <View style={[styles.modalOverlay, { backgroundColor: theme.modalBg }]}>
           <View style={[styles.modalView, { backgroundColor: theme.card, borderColor: theme.border }]}>
-            <Text style={[styles.modalTitle, { color: theme.text }]}>Crear Nuevo Cliente</Text>
+            <Text style={[styles.modalTitle, { color: theme.text }]}>{t.crearNuevoClienteTitulo}</Text>
 
-            <Text style={[styles.inputLabel, { color: theme.textSecondary }]}>Nombre</Text>
+            <Text style={[styles.inputLabel, { color: theme.textSecondary }]}>{t.nombreInputLabel}</Text>
             <TextInput
               style={[styles.modalInput, { backgroundColor: theme.inputBg, borderColor: theme.inputBorder, color: theme.text }]}
-              placeholder="Ej. Carlos"
+              placeholder={t.placeholderNombre}
               placeholderTextColor={theme.placeholder}
               value={newClientData.name}
               onChangeText={(text) => setNewClientData({ ...newClientData, name: text })}
               {...(Platform.OS === 'web' && { outlineStyle: 'none' })}
             />
 
-            <Text style={[styles.inputLabel, { color: theme.textSecondary }]}>Apellidos</Text>
+            <Text style={[styles.inputLabel, { color: theme.textSecondary }]}>{t.apellidosInputLabel}</Text>
             <TextInput
               style={[styles.modalInput, { backgroundColor: theme.inputBg, borderColor: theme.inputBorder, color: theme.text }]}
-              placeholder="Ej. Pérez Gómez"
+              placeholder={t.placeholderApellidos}
               placeholderTextColor={theme.placeholder}
               value={newClientData.apellidos}
               onChangeText={(text) => setNewClientData({ ...newClientData, apellidos: text })}
               {...(Platform.OS === 'web' && { outlineStyle: 'none' })}
             />
 
-            <Text style={[styles.inputLabel, { color: theme.textSecondary }]}>Edad</Text>
+            <Text style={[styles.inputLabel, { color: theme.textSecondary }]}>{t.edad}</Text>
             <TextInput
               style={[styles.modalInput, { backgroundColor: theme.inputBg, borderColor: theme.inputBorder, color: theme.text }]}
-              placeholder="Ej. 35"
+              placeholder={t.placeholderEdad}
               placeholderTextColor={theme.placeholder}
               keyboardType="numeric"
               value={newClientData.edad}
@@ -2064,20 +2315,20 @@ export default function App() {
               {...(Platform.OS === 'web' && { outlineStyle: 'none' })}
             />
 
-            <Text style={[styles.inputLabel, { color: theme.textSecondary }]}>Tipo de Servicio</Text>
+            <Text style={[styles.inputLabel, { color: theme.textSecondary }]}>{t.tipoServicioInputLabel}</Text>
             <View style={styles.serviceSelectorRow}>
               <TouchableOpacity
                 style={[styles.serviceBtn, { backgroundColor: theme.inputBg, borderColor: theme.inputBorder }, newClientData.servicio === 'normal' && { borderColor: theme.accent, backgroundColor: theme.activeLink }]}
                 onPress={() => setNewClientData({ ...newClientData, servicio: 'normal' })}
               >
-                <Text style={[styles.serviceBtnText, { color: theme.textSecondary }, newClientData.servicio === 'normal' && { color: theme.accent }]}>Normal</Text>
+                <Text style={[styles.serviceBtnText, { color: theme.textSecondary }, newClientData.servicio === 'normal' && { color: theme.accent }]}>{t.normal}</Text>
               </TouchableOpacity>
 
               <TouchableOpacity
                 style={[styles.serviceBtn, { backgroundColor: theme.inputBg, borderColor: theme.inputBorder }, newClientData.servicio === 'premium' && { borderColor: theme.accent, backgroundColor: theme.activeLink }]}
                 onPress={() => setNewClientData({ ...newClientData, servicio: 'premium' })}
               >
-                <Text style={[styles.serviceBtnText, { color: theme.textSecondary }, newClientData.servicio === 'premium' && { color: theme.accent }]}>Premium ⭐</Text>
+                <Text style={[styles.serviceBtnText, { color: theme.textSecondary }, newClientData.servicio === 'premium' && { color: theme.accent }]}>{t.premium}</Text>
               </TouchableOpacity>
             </View>
 
@@ -2086,7 +2337,7 @@ export default function App() {
                 style={[styles.cancelBtn, { backgroundColor: theme.bg }]}
                 onPress={() => setModalVisible(false)}
               >
-                <Text style={[styles.cancelBtnText, { color: theme.textSecondary }]}>Cancelar</Text>
+                <Text style={[styles.cancelBtnText, { color: theme.textSecondary }]}>{t.cancelar}</Text>
               </TouchableOpacity>
 
               <TouchableOpacity
@@ -2097,13 +2348,13 @@ export default function App() {
                 {isSubmitting ? (
                   <ActivityIndicator color="#FFF" />
                 ) : (
-                  <Text style={styles.saveBtnText}>Guardar Cliente</Text>
+                  <Text style={styles.saveBtnText}>{t.guardarClienteBtn}</Text>
                 )}
               </TouchableOpacity>
             </View>
           </View>
         </View>
-      </ Modal >
+      </Modal>
 
       {/* MODAL GESTOR DE RUTINA (LISTA DE ITEMS - Estilo Imagen de Referencia) */}
       <Modal
