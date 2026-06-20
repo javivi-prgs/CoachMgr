@@ -98,6 +98,19 @@ export default function App() {
   const [selectedPending, setSelectedPending] = useState(null);
   const [isFetchingPending, setIsFetchingPending] = useState(false);
 
+  // Estados para modificar datos físicos y de salud
+  const [physicalModalVisible, setPhysicalModalVisible] = useState(false);
+  const [editPhysicalData, setEditPhysicalData] = useState({
+    genero: '',
+    peso: '',
+    altura: '',
+    edad: '',
+    molestiaMuscular: '',
+    lesion: '',
+    alergiaComida: '',
+    otros: ''
+  });
+
   const theme = isDarkMode ? COLORS.dark : COLORS.light;
 
   // Reemplaza "localhost" por la IP local de tu ordenador si pruebas en un dispositivo físico
@@ -299,6 +312,65 @@ export default function App() {
     }
   };
 
+  const openPhysicalModal = () => {
+    if (!selectedClient) return;
+    setEditPhysicalData({
+      genero: selectedClient.genero || '',
+      peso: selectedClient.peso ? String(selectedClient.peso) : '',
+      altura: selectedClient.altura ? String(selectedClient.altura) : '',
+      edad: selectedClient.edad ? String(selectedClient.edad) : '',
+      molestiaMuscular: selectedClient.molestiaMuscular || '',
+      lesion: selectedClient.lesion || '',
+      alergiaComida: selectedClient.alergiaComida || '',
+      otros: selectedClient.otros || ''
+    });
+    setPhysicalModalVisible(true);
+  };
+
+  const handleUpdatePhysical = async () => {
+    if (!selectedClient) return;
+    setIsSubmitting(true);
+
+    const payload = {
+      genero: editPhysicalData.genero,
+      peso: Number(editPhysicalData.peso) || 0,
+      altura: Number(editPhysicalData.altura) || 0,
+      edad: Number(editPhysicalData.edad) || selectedClient.edad,
+      molestiaMuscular: editPhysicalData.molestiaMuscular,
+      lesion: editPhysicalData.lesion,
+      alergiaComida: editPhysicalData.alergiaComida,
+      otros: editPhysicalData.otros
+    };
+
+    try {
+      const response = await fetch(`${API_URL}/${selectedClient._id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      if (response.ok) {
+        const updatedClient = await response.json();
+        updateLocalClient(updatedClient);
+        setPhysicalModalVisible(false);
+        Alert.alert('Éxito', 'Datos físicos y de salud actualizados correctamente.');
+      } else {
+        throw new Error('Server error');
+      }
+    } catch (error) {
+      // Fallback local/offline
+      const updatedClient = {
+        ...selectedClient,
+        ...payload
+      };
+      updateLocalClient(updatedClient);
+      setPhysicalModalVisible(false);
+      Alert.alert('Modo Offline', 'Datos actualizados localmente.');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   const handleCreateClient = async () => {
     if (!newClientData.name || !newClientData.apellidos || !newClientData.edad) {
       Alert.alert('Error', 'Por favor rellene todos los campos requeridos.');
@@ -325,6 +397,8 @@ export default function App() {
         setClients(newClientsList);
         setFilteredClients(newClientsList);
         setSelectedClient(createdClient);
+        setShowConfig(false);
+        setPendingModalVisible(false);
 
         setNewClientData({ name: '', apellidos: '', edad: '', servicio: 'normal' });
         setModalVisible(false);
@@ -350,6 +424,8 @@ export default function App() {
       setClients(newClientsList);
       setFilteredClients(newClientsList);
       setSelectedClient(fakeClient);
+      setShowConfig(false);
+      setPendingModalVisible(false);
 
       setNewClientData({ name: '', apellidos: '', edad: '', servicio: 'normal' });
       setModalVisible(false);
@@ -1110,7 +1186,11 @@ export default function App() {
         isDarkMode && { backgroundColor: '#141414', borderColor: '#222' },
         selectedClient?._id === item._id && (isDarkMode ? { backgroundColor: '#1E3A8A', borderColor: '#3B82F6' } : styles.clientListItemSelected)
       ]}
-      onPress={() => setSelectedClient(item)}
+      onPress={() => {
+        setSelectedClient(item);
+        setShowConfig(false);
+        setPendingModalVisible(false);
+      }}
     >
       <View style={[styles.clientAvatar, isDarkMode && { backgroundColor: '#1E293B' }]}>
         <Text style={[styles.clientAvatarText, isDarkMode && { color: '#60A5FA' }]}>
@@ -1389,6 +1469,24 @@ export default function App() {
   // -----------------------------------------------------
   return (
     <SafeAreaView style={[styles.safeArea, { backgroundColor: theme.bg }]}>
+      {Platform.OS === 'web' && (
+        <style dangerouslySetInnerHTML={{__html: `
+          ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+          }
+          ::-webkit-scrollbar-track {
+            background: transparent;
+          }
+          ::-webkit-scrollbar-thumb {
+            background: rgba(156, 163, 175, 0.4);
+            border-radius: 99px;
+          }
+          ::-webkit-scrollbar-thumb:hover {
+            background: rgba(156, 163, 175, 0.6);
+          }
+        `}} />
+      )}
       <View style={[styles.container, { backgroundColor: theme.bg }]}>
 
         {/* --- LEFT SIDEBAR (Siempre visible) --- */}
@@ -1591,6 +1689,13 @@ export default function App() {
                         </View>
                       ) : null}
                     </View>
+
+                    <TouchableOpacity
+                      style={[styles.modifyPaymentBtnSmall, { backgroundColor: theme.accent, marginTop: 15 }]}
+                      onPress={openPhysicalModal}
+                    >
+                      <Text style={[styles.modifyPaymentBtnTextSmall, isDarkMode && { color: '#000' }]}>Modificar Datos</Text>
+                    </TouchableOpacity>
                   </View>
 
                   {/* RUTINA DE ENTRENAMIENTO (Lista dinámica) */}
@@ -1793,6 +1898,129 @@ export default function App() {
           )}
         </View>
       </View>
+
+      {/* EDIT PHYSICAL DATA MODAL */}
+      <Modal
+        animationType="slide"
+        transparent={true}
+        visible={physicalModalVisible}
+        onRequestClose={() => setPhysicalModalVisible(false)}
+      >
+        <View style={[styles.modalOverlay, { backgroundColor: theme.modalBg }]}>
+          <View style={[styles.modalView, { backgroundColor: theme.card, borderColor: theme.border, width: '90%', maxWidth: 500, maxHeight: '90%' }]}>
+            <ScrollView showsVerticalScrollIndicator={true} persistentScrollbar={true} contentContainerStyle={{ paddingBottom: 20, paddingRight: 5 }}>
+              <Text style={[styles.modalTitle, { color: theme.text, marginBottom: 20 }]}>Modificar Datos Físicos y Médicos</Text>
+
+              <Text style={[styles.inputLabel, { color: theme.textSecondary }]}>Edad</Text>
+              <TextInput
+                style={[styles.modalInput, { backgroundColor: theme.inputBg, borderColor: theme.inputBorder, color: theme.text }]}
+                placeholder="Ej. 28"
+                placeholderTextColor={theme.placeholder}
+                keyboardType="numeric"
+                value={editPhysicalData.edad}
+                onChangeText={(text) => setEditPhysicalData({ ...editPhysicalData, edad: text })}
+                {...(Platform.OS === 'web' && { outlineStyle: 'none' })}
+              />
+
+              <Text style={[styles.inputLabel, { color: theme.textSecondary }]}>Género</Text>
+              <TextInput
+                style={[styles.modalInput, { backgroundColor: theme.inputBg, borderColor: theme.inputBorder, color: theme.text }]}
+                placeholder="Ej. Masculino / Femenino"
+                placeholderTextColor={theme.placeholder}
+                value={editPhysicalData.genero}
+                onChangeText={(text) => setEditPhysicalData({ ...editPhysicalData, genero: text })}
+                {...(Platform.OS === 'web' && { outlineStyle: 'none' })}
+              />
+
+              <Text style={[styles.inputLabel, { color: theme.textSecondary }]}>Peso (kg)</Text>
+              <TextInput
+                style={[styles.modalInput, { backgroundColor: theme.inputBg, borderColor: theme.inputBorder, color: theme.text }]}
+                placeholder="Ej. 75.5"
+                placeholderTextColor={theme.placeholder}
+                keyboardType="numeric"
+                value={editPhysicalData.peso}
+                onChangeText={(text) => setEditPhysicalData({ ...editPhysicalData, peso: text })}
+                {...(Platform.OS === 'web' && { outlineStyle: 'none' })}
+              />
+
+              <Text style={[styles.inputLabel, { color: theme.textSecondary }]}>Altura (cm)</Text>
+              <TextInput
+                style={[styles.modalInput, { backgroundColor: theme.inputBg, borderColor: theme.inputBorder, color: theme.text }]}
+                placeholder="Ej. 180"
+                placeholderTextColor={theme.placeholder}
+                keyboardType="numeric"
+                value={editPhysicalData.altura}
+                onChangeText={(text) => setEditPhysicalData({ ...editPhysicalData, altura: text })}
+                {...(Platform.OS === 'web' && { outlineStyle: 'none' })}
+              />
+
+              <Text style={[styles.inputLabel, { color: theme.textSecondary }]}>Molestias Musculares</Text>
+              <TextInput
+                style={[styles.modalInput, { backgroundColor: theme.inputBg, borderColor: theme.inputBorder, color: theme.text, height: 70, paddingVertical: 8 }]}
+                placeholder="Ej. Dolor lumbar al agacharse"
+                placeholderTextColor={theme.placeholder}
+                multiline={true}
+                numberOfLines={3}
+                value={editPhysicalData.molestiaMuscular}
+                onChangeText={(text) => setEditPhysicalData({ ...editPhysicalData, molestiaMuscular: text })}
+                {...(Platform.OS === 'web' && { outlineStyle: 'none' })}
+              />
+
+              <Text style={[styles.inputLabel, { color: theme.textSecondary }]}>Lesiones Médicas</Text>
+              <TextInput
+                style={[styles.modalInput, { backgroundColor: theme.inputBg, borderColor: theme.inputBorder, color: theme.text, height: 70, paddingVertical: 8 }]}
+                placeholder="Ej. Esguince de tobillo crónico"
+                placeholderTextColor={theme.placeholder}
+                multiline={true}
+                numberOfLines={3}
+                value={editPhysicalData.lesion}
+                onChangeText={(text) => setEditPhysicalData({ ...editPhysicalData, lesion: text })}
+                {...(Platform.OS === 'web' && { outlineStyle: 'none' })}
+              />
+
+              <Text style={[styles.inputLabel, { color: theme.textSecondary }]}>Alergias o Intolerancias</Text>
+              <TextInput
+                style={[styles.modalInput, { backgroundColor: theme.inputBg, borderColor: theme.inputBorder, color: theme.text, height: 70, paddingVertical: 8 }]}
+                placeholder="Ej. Intolerante a la lactosa"
+                placeholderTextColor={theme.placeholder}
+                multiline={true}
+                numberOfLines={3}
+                value={editPhysicalData.alergiaComida}
+                onChangeText={(text) => setEditPhysicalData({ ...editPhysicalData, alergiaComida: text })}
+                {...(Platform.OS === 'web' && { outlineStyle: 'none' })}
+              />
+
+              <Text style={[styles.inputLabel, { color: theme.textSecondary }]}>Notas Adicionales</Text>
+              <TextInput
+                style={[styles.modalInput, { backgroundColor: theme.inputBg, borderColor: theme.inputBorder, color: theme.text, height: 70, paddingVertical: 8 }]}
+                placeholder="Ej. Quiere ganar masa muscular"
+                placeholderTextColor={theme.placeholder}
+                multiline={true}
+                numberOfLines={3}
+                value={editPhysicalData.otros}
+                onChangeText={(text) => setEditPhysicalData({ ...editPhysicalData, otros: text })}
+                {...(Platform.OS === 'web' && { outlineStyle: 'none' })}
+              />
+
+              <View style={[styles.modalButtonsGroup, { marginTop: 15 }]}>
+                <TouchableOpacity
+                  style={[styles.cancelBtn, { backgroundColor: theme.bg }]}
+                  onPress={() => setPhysicalModalVisible(false)}
+                >
+                  <Text style={[styles.cancelBtnText, { color: theme.textSecondary }]}>Cancelar</Text>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                  style={[styles.saveBtn, { backgroundColor: theme.accent }]}
+                  onPress={handleUpdatePhysical}
+                >
+                  <Text style={[styles.saveBtnText, isDarkMode && { color: '#000' }]}>Guardar</Text>
+                </TouchableOpacity>
+              </View>
+            </ScrollView>
+          </View>
+        </View>
+      </Modal>
 
       {/* CREATE CLIENT MODAL */}
       <Modal
