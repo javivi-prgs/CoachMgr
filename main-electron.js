@@ -1,29 +1,8 @@
 const { app, BrowserWindow } = require('electron');
 const path = require('path');
-const { fork } = require('child_process');
 const { autoUpdater } = require('electron-updater');
 
-let serverProcess = null;
 let mainWindow = null;
-
-function startBackend() {
-  const serverPath = path.join(__dirname, 'server', 'index.js');
-  const userDataPath = app.getPath('userData');
-
-  // We spawn/fork the server/index.js process
-  // Passing the userData path so the local database is saved in a writable location.
-  serverProcess = fork(serverPath, [], {
-    env: { 
-      ...process.env, 
-      MONGO_URI: process.env.MONGO_URI || '',
-      ELECTRON_USER_DATA_PATH: userDataPath
-    }
-  });
-
-  serverProcess.on('error', (err) => {
-    console.error('Failed to start backend process:', err);
-  });
-}
 
 function createWindow() {
   mainWindow = new BrowserWindow({
@@ -55,7 +34,6 @@ function createWindow() {
 }
 
 app.whenReady().then(() => {
-  startBackend();
   createWindow();
 
   // Check for updates and notify the user silently
@@ -70,9 +48,6 @@ app.whenReady().then(() => {
 
 app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') {
-    if (serverProcess) {
-      serverProcess.kill();
-    }
     app.quit();
   }
 });

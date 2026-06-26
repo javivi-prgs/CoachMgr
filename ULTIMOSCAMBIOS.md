@@ -1,5 +1,12 @@
 # Últimos Cambios — Unificación Modo Oscuro y Corrección de App.js
 
+## [2026-06-26] Migración Total a la Nube (Render.com) y Desactivación de Servidor Local
+- **Desactivación de Servidor Local**: Se ha modificado `main-electron.js` para eliminar la importación de `child_process` y la función `startBackend()`. De este modo, la aplicación de escritorio ya no levantará un servidor Node/Express local ni usará la base de datos `server/db.json` en segundo plano, delegando todo el tráfico a la nube.
+- **Optimización y Aligeramiento de la Aplicación**:
+  - **Exclusión de backend en compilación**: Se ha modificado `package.json` para quitar `"server/**/*"` de los archivos empaquetados por Electron e incluir la exclusión `"!server/**/*"`. Esto evita meter el código y base de datos local en el instalador `.exe`.
+  - **Limpieza de dependencias raíz**: Se eliminaron del `package.json` principal las librerías exclusivas de node del backend (`mongoose`, `express`, `bcryptjs`, `cors` y `dotenv`). Esto reduce considerablemente el tamaño de la carpeta local `node_modules` (se eliminaron 53 paquetes obsoletos al hacer `npm prune`).
+- **Detección de Error en Guardado de Clientes**: Se identificó que Mongoose (en el servidor de la nube) requiere que `ownerId` sea un `ObjectId` válido de MongoDB de 24 caracteres hexadecimales. El error al guardar clientes ocurría porque el usuario actual estaba autenticado con un identificador de sesión local o de prueba (ej: `local_u_...` o `offline-user-123`). Para solucionarlo, el entrenador debe registrarse o iniciar sesión con una cuenta en la nube.
+
 ## [2026-06-20] Formulario de Registro Público, Modificación de Datos y Localización
 - **Cuestionario Web Público (form.html)**: Creada una página web moderna y responsiva en `/public/form.html` para recopilar datos físicos (peso, altura, género, edad) y médicos/salud (lesiones, molestias, alergias, otros) de los alumnos. El formulario se asocia de forma dinámica al Coach mediante un parámetro de URL `?coachId=...`.
 - **Endpoints REST**: Se ha añadido la ruta pública `POST /api/pending-clients` para el envío del cuestionario y las rutas protegidas `GET /api/pending-clients` y `DELETE /api/pending-clients/:id` para la gestión en la app por parte del Coach.
