@@ -667,7 +667,12 @@ export default function App() {
         setCurrentUser(data);
         setAuthData({ name: '', email: '', password: '' });
       } else {
-        Alert.alert('Error', data.error || 'Ocurrió un error en la autenticación.');
+        const errorMsg = data.error || (isLoginMode ? 'Credenciales incorrectas' : 'Fallo en la autenticación');
+        const alertTitle = isLoginMode ? 'Error al iniciar sesión' : 'Error al registrarse';
+        const alertBody = language === 'en'
+          ? `Error ${isLoginMode ? 'logging in' : 'signing up'}, please try again. Reason: ${errorMsg}`
+          : `Error al ${isLoginMode ? 'iniciar sesión' : 'registrarse'}, inténtalo de nuevo. Motivo: ${errorMsg}`;
+        Alert.alert(alertTitle, alertBody);
       }
     } catch (error) {
       Alert.alert('Modo Offline', 'Entrando con usuario de prueba por falta de conexión.');
