@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View, ScrollView, SafeAreaView, FlatList, TouchableOpacity, ActivityIndicator, TextInput, Modal, Alert, Platform, Image, useWindowDimensions } from 'react-native';
+import { StyleSheet, Text, View, ScrollView, SafeAreaView, FlatList, TouchableOpacity, ActivityIndicator, TextInput, Modal, Alert, Platform, Image, useWindowDimensions, Share } from 'react-native';
+import * as Clipboard from 'expo-clipboard';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import AuthScreen from './components/AuthScreen';
 
@@ -75,6 +76,7 @@ const LOCALES = {
     registroAlumnos: 'REGISTRO DE ALUMNOS',
     registroAlumnosDesc: 'Comparte este enlace con tus alumnos para que rellenen su información física y de salud de forma remota. Las solicitudes enviadas aparecerán en la pestaña "Solicitudes".',
     copiar: 'Copiar',
+    compartir: 'Compartir',
     apariencia: 'APARIENCIA',
     modoOscuro: 'Modo Oscuro',
     cuentaSeguridad: 'CUENTA Y SEGURIDAD',
@@ -99,7 +101,7 @@ const LOCALES = {
     normal: 'Normal',
     premium: 'Premium ⭐',
     exito: 'Éxito',
-    copiadoExito: 'Enlace copiado al portapapeles.',
+    copiadoExito: 'Enlace copiado al portapapeles con éxito.',
     guardarPlantillaExito: 'Plantilla de rutina guardada correctamente.',
     errorNombrePlantilla: 'Por favor, asigne un nombre a la plantilla.',
     modoOffline: 'Modo Offline',
@@ -168,6 +170,7 @@ const LOCALES = {
     registroAlumnos: 'STUDENT REGISTRATION',
     registroAlumnosDesc: 'Share this link with your students to fill in their physical and health details remotely. Submitted forms will appear in the "Requests" tab.',
     copiar: 'Copy',
+    compartir: 'Share',
     apariencia: 'APPEARANCE',
     modoOscuro: 'Dark Mode',
     cuentaSeguridad: 'ACCOUNT & SECURITY',
@@ -1962,19 +1965,47 @@ export default function App() {
               selectTextOnFocus={true}
               {...(Platform.OS === 'web' && { outlineStyle: 'none' })}
             />
-            <TouchableOpacity
-              style={{ backgroundColor: theme.accent, padding: 12, borderRadius: 10, alignItems: 'center' }}
-              onPress={() => {
-                if (Platform.OS === 'web') {
-                  navigator.clipboard.writeText(`https://coachmgr.onrender.com/public/form.html?coachId=${currentUser?.userId}`);
-                  Alert.alert('Éxito', t.copiadoExito);
-                } else {
-                  Alert.alert('Enlace de Registro', `Comparte esta URL:\nhttps://coachmgr.onrender.com/public/form.html?coachId=${currentUser?.userId}`);
-                }
-              }}
-            >
-              <Text style={{ color: isDarkMode ? '#000' : '#FFF', fontWeight: 'bold' }}>{t.copiar}</Text>
-            </TouchableOpacity>
+            <View style={{ flexDirection: 'row', gap: 8 }}>
+              <TouchableOpacity
+                style={{ backgroundColor: theme.accent, paddingVertical: 12, paddingHorizontal: 16, borderRadius: 10, alignItems: 'center', justifyContent: 'center', flex: isMobile ? 1 : undefined, flexDirection: 'row', gap: 6 }}
+                onPress={async () => {
+                  const url = `https://coachmgr.onrender.com/public/form.html?coachId=${currentUser?.userId}`;
+                  try {
+                    await Clipboard.setStringAsync(url);
+                    Alert.alert('✅ ' + t.exito, t.copiadoExito);
+                  } catch (e) {
+                    if (Platform.OS === 'web' && navigator?.clipboard) {
+                      navigator.clipboard.writeText(url);
+                      Alert.alert('✅ ' + t.exito, t.copiadoExito);
+                    } else {
+                      Alert.alert('Enlace de Registro', url);
+                    }
+                  }
+                }}
+              >
+                <Text style={{ color: isDarkMode ? '#000' : '#FFF', fontWeight: 'bold' }}>📋 {t.copiar}</Text>
+              </TouchableOpacity>
+
+              {Platform.OS !== 'web' && (
+                <TouchableOpacity
+                  style={{ backgroundColor: isDarkMode ? '#1E293B' : '#E2E8F0', paddingVertical: 12, paddingHorizontal: 16, borderRadius: 10, alignItems: 'center', justifyContent: 'center', flex: isMobile ? 1 : undefined, flexDirection: 'row', gap: 6 }}
+                  onPress={async () => {
+                    const url = `https://coachmgr.onrender.com/public/form.html?coachId=${currentUser?.userId}`;
+                    try {
+                      await Share.share({
+                        message: `Completa tu formulario de registro de CoachMgr aquí: ${url}`,
+                        url: url,
+                        title: 'Formulario de Registro CoachMgr'
+                      });
+                    } catch (e) {
+                      console.log(e);
+                    }
+                  }}
+                >
+                  <Text style={{ color: theme.text, fontWeight: 'bold' }}>📤 {t.compartir || 'Compartir'}</Text>
+                </TouchableOpacity>
+              )}
+            </View>
           </View>
         </View>
 
