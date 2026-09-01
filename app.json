@@ -15,6 +15,7 @@
       "supportsTablet": true
     },
     "android": {
+      "package": "com.coachmgr.app",
       "adaptiveIcon": {
         "backgroundColor": "#D1FAE5",
         "foregroundImage": "./assets/adaptive-icon.png"
@@ -22,6 +23,19 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/4d684a36-6704-4969-bb26-c1f1b3904623",
+      "checkAutomatically": "ON_LOAD",
+      "fallbackToCacheTimeout": 0
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "4d684a36-6704-4969-bb26-c1f1b3904623"
+      }
     }
   }
 }

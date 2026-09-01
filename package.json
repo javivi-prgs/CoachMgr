@@ -9,19 +9,23 @@
     "web": "expo start --web",
     "lint": "expo lint",
     "build:web": "npx expo export --platform web && node fix-paths.js",
+    "build:apk": "npx eas build -p android --profile preview",
+    "update:mobile": "npx eas update --channel preview --auto",
+    "update:prod": "npx eas update --channel production --auto",
     "electron:dev": "electron main-electron.js",
     "electron:build": "npm run build:web && electron-builder build --win"
   },
   "dependencies": {
     "@expo/metro-runtime": "~6.1.2",
     "@react-native-async-storage/async-storage": "2.2.0",
+    "electron-updater": "^6.8.3",
     "expo": "~54.0.0",
     "expo-status-bar": "~3.0.9",
+    "expo-updates": "~29.0.20",
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "react-native": "0.81.5",
-    "react-native-web": "^0.21.0",
-    "electron-updater": "^6.8.3"
+    "react-native-web": "^0.21.0"
   },
   "private": true,
   "devDependencies": {
